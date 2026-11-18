@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mútua ObrasGov | Pitch Deck 3 Minutos — Mútua Inova+</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #070e18;
+      --bg-surface: #0e1a2b;
+      --bg-surface-card: #14243b;
+      --bg-surface-elevated: #1a2f4c;
+      --border: #1f3758;
+      --border-accent: #00d2ff;
+      
+      --cyan: #00d2ff;
+      --cyan-light: rgba(0, 210, 255, 0.12);
+      --primary: #0070f3;
+      --teal: #00e5a3;
+      --teal-light: rgba(0, 229, 163, 0.12);
+      --amber: #f59e0b;
+      --amber-light: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      
+      --text-white: #ffffff;
+      --text-main: #e2e8f0;
+      --text-muted: #8ba2c0;
+      --text-dim: #546a89;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      
+      --shadow-glow: 0 0 25px rgba(0, 210, 255, 0.25);
+      --shadow-glow-teal: 0 0 25px rgba(0, 229, 163, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* TOP BAR NAVEGAÇÃO & CONTROLES */
+    .pitch-top-bar {
+      height: 60px;
+      background: rgba(14, 26, 43, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-tag {
+      background: linear-gradient(135deg, #00d2ff, #0070f3);
+      color: #031024;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-white);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-team {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+
+    /* TIMER CONTROLLER 3 MINUTOS */
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+    }
+
+    .timer-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--cyan);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .timer-display.warning {
+      color: var(--amber);
+      animation: pulse 1s infinite;
+    }
+
+    .timer-display.danger {
+      color: var(--red);
+      animation: pulse 0.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .timer-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    .timer-btn:hover {
+      color: var(--text-white);
+    }
+
+    /* CONTROLES DIREITOS */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-action {
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-action:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-action.active {
+      background: var(--cyan-light);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* PROGRESS BAR */
+    .deck-progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      position: relative;
+    }
+
+    .deck-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #00d2ff, #00e5a3);
+      width: 8.33%;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* STAGE DO SLIDE (16:9 VIEWPORT) */
+    .pitch-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 92%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: scale(0.96) translateX(40px);
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1) translateX(0);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: scale(0.96) translateX(-40px);
+    }
+
+    /* CABEÇALHO DO SLIDE */
+    .slide-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .slide-phase-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slide-phase-pill::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .slide-num-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .slide-headline {
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+    }
+
+    .slide-headline span.highlight {
+      background: linear-gradient(90deg, #00d2ff, #00e5a3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* CORPO DO SLIDE: GRIDS E CARDS */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ELEMENTOS VISUAIS ESPECÍFICOS */
+    
+    /* Gancho / Big Stats */
+    .hero-stat-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 10px;
+    }
+
+    .stat-hero-card {
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      border-left: 6px solid var(--cyan);
+    }
+
+    .stat-hero-card.warning-card {
+      border-left-color: var(--amber);
+    }
+
+    .stat-hero-card.success-card {
+      border-left-color: var(--teal);
+    }
+
+    .stat-big-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.8rem;
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat-big-number.color-cyan { color: var(--cyan); text-shadow: var(--shadow-glow); }
+    .stat-big-number.color-amber { color: var(--amber); }
+    .stat-big-number.color-teal { color: var(--teal); text-shadow: var(--shadow-glow-teal); }
+
+    .stat-hero-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .stat-hero-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Cards Triplos (ex: Regra dos 3, TAM SAM SOM, etc) */
+    .grid-3-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .feature-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--cyan-light);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+    }
+
+    .feature-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feature-tag {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      align-self: flex-start;
+    }
+
+    /* Comparativo Antes vs Depois (A Ponte) */
+    .bridge-comparison {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .bridge-side {
+      background: var(--bg-surface-card);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .bridge-side.old-world {
+      border-left: 5px solid var(--red);
+    }
+
+    .bridge-side.new-world {
+      border-left: 5px solid var(--teal);
+      background: linear-gradient(145deg, var(--bg-surface-card), rgba(0, 229, 163, 0.05));
+    }
+
+    .bridge-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-size: 1.8rem;
+    }
+
+    /* Fluxo de Valor Infinito */
+    .value-loop-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .loop-actor {
+      text-align: center;
+      padding: 16px;
+      background: var(--bg-surface-elevated);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .loop-actor h4 {
+      font-size: 1.05rem;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .loop-actor p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* The Ask / Chamada à Ação */
+    .ask-box-container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .ask-statement-box {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(0, 112, 243, 0.12));
+      border: 2px solid var(--cyan);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .ask-statement-quote {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    .ask-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ask-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .ask-check-item svg {
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* FOOTER DO SLIDE */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    .footer-highlight-hint {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .footer-highlight-hint strong {
+      color: var(--cyan);
+    }
+
+    .footer-nav-cue {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    /* BOTTOM CONTROLS & SPEAKER NOTES DRAWER */
+    .pitch-bottom-bar {
+      height: 54px;
+      background: rgba(14, 26, 43, 0.95);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .slide-dot.active {
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      transform: scale(1.2);
+    }
+
+    .nav-arrow-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border);
+      color: var(--text-white);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* SPEAKER NOTES DRAWER (GATILHOS DO ORADOR) */
+    .speaker-drawer {
+      position: fixed;
+      bottom: 54px;
+      left: 0;
+      right: 0;
+      background: #08121f;
+      border-top: 2px solid var(--cyan);
+      padding: 18px 32px;
+      transform: translateY(105%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 90;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.7);
+    }
+
+    .speaker-drawer.open {
+      transform: translateY(0);
+    }
+
+    .speaker-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .speaker-drawer-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speaker-notes-content {
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+
+    .speaker-notes-content strong {
+      color: var(--teal);
+    }
+
+    .speaker-time-hint {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--amber);
+      background: var(--amber-light);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* MODO IMPRESSÃO / PDF */
+    @media print {
+      body {
+        overflow: visible;
+        background: white;
+        color: black;
+      }
+      .pitch-top-bar, .pitch-bottom-bar, .speaker-drawer {
+        display: none !important;
+      }
+      .pitch-stage {
+        padding: 0;
+        display: block;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        width: 100% !important;
+        aspect-ratio: 16/9;
+        page-break-after: always;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        background: #0a1424 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="pitch-top-bar">
+    <div class="brand-group">
+      <span class="brand-tag">Mútua Inova+</span>
+      <span class="brand-title">Mútua ObrasGov • Pitch Oficial</span>
+      <span class="brand-team">Equipe: Ismael & Rogério (CREA-MT)</span>
+    </div>
+
+    <!-- CRONÔMETRO DE ENSAIO (3 MINUTOS) -->
+    <div class="timer-widget">
+      <button class="timer-btn" id="btnTimerToggle" title="Iniciar / Pausar Cronômetro (Tecla T)" onclick="toggleTimer()">
+        <svg id="timerPlayIcon" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      </button>
+      <span class="timer-display" id="timerCount">03:00</span>
+      <button class="timer-btn" title="Reiniciar Cronômetro" onclick="resetTimer()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+      </button>
+    </div>
+
+    <!-- AÇÕES RÁPIDAS -->
+    <div class="top-actions">
+      <button class="btn-action" id="btnNotes" onclick="toggleSpeakerNotes()" title="Ver Gatilhos de Fala do Orador (Tecla S)">
+        🎙️ Modo Orador (Gatilhos)
+      </button>
+      <a href="PORTAL_MUTUA_OBRASGOV_MVP.html" target="_blank" class="btn-action" title="Abrir Protótipo Funcional Interativo">
+        🚀 Ver MVP Interativo
+      </a>
+      <button class="btn-action" onclick="toggleFullScreen()" title="Modo Apresentação Tela Cheia (F11)">
+        ⛶ Tela Cheia
+      </button>
+    </div>
+  </header>
+
+  <!-- PROGRESS TRACK -->
+  <div class="deck-progress-track">
+    <div class="deck-progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- SLIDES STAGE -->
+  <main class="pitch-stage">
+
+    <!-- SLIDE 1: O GANCHO (0-30s) -->
+    <section class="slide active" id="slide-1" data-title="O Gancho" data-speech="Imagine o governo brasileiro com mais de 14 mil obras paradas por falta de técnicos e burocracia, enquanto 92% dos engenheiros associados à Mútua nunca disputaram uma licitação pública por acharem o processo complexo, arriscado e demorado. Hoje apresentamos o Mútua ObrasGov: a ponte inteligente que transforma licitações burocráticas em renda e contratos rápidos para os nossos mutualistas.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 1: Oportunidade • O Gancho (0-30s)</span>
+        <span class="slide-num-pill">01 / 12</span>
+      </div>
+      <div class="slide-headline">
+        O Governo tem obras paradas. O Engenheiro precisa de contratos. <br>
+        <span class="highlight">O Mútua ObrasGov conecta os dois.</span>
+      </div>
+      <div class="slide-body">
+        <div class="hero-stat-duo">
+          <div class="stat-hero-card warning-card">
+            <div class="stat-big-number color-amber">14.000+</div>
+            <div class="stat-hero-label">Obras Públicas Paralisadas no Brasil</div>
+            <div class="stat-hero-sub">Prefeituras e estados sofrem com falta de responsáveis técnicos e dispensas desertas no interior de Mato Grosso e de todo o país.</div>
+          </div>
+          <div class="stat-hero-card success-card">
+            <div class="stat-big-number color-teal">R$ 119 mil</div>
+            <div class="stat-hero-label">Limite por Dispensa Direta (Lei 14.133)</div>
+            <div class="stat-hero-sub">Contratação 100% eletrônica, rápida e sem burocracia pesada — o filão perfeito e desconhecido por 80% dos associados.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Dado Real do TCU & Lei 14.133</strong> — quebra imediata de objeção.</span>
+        <span class="footer-nav-cue">Use [Seta Direita →] ou Espaço para avançar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: O PROBLEMA -->
+    <section class="slide" id="slide-2" data-title="O Problema" data-speech="O problema central não é falta de interesse, é o tempo e o medo da burocracia. O engenheiro autônomo é o 'faz-tudo': não tem 40 horas semanais para ler editais de 120 páginas nem dinheiro para softwares que custam 800 reais por mês. Do outro lado, o gestor público tem a verba, mas não encontra quem participe.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 1: Oportunidade • O Problema Real</span>
+        <span class="slide-num-pill">02 / 12</span>
+      </div>
+      <div class="slide-headline">
+        O Problema é o Tempo. <br>
+        <span class="highlight">A Burocracia afasta 92% dos profissionais.</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-cards">
+          <div class="feature-card">
+            <div class="feature-icon-badge">⏱️</div>
+            <h4>40 Horas / Semana</h4>
+            <p>Tempo médio gasto por pequenas empresas para garimpar diários oficiais e decifrar termos jurídicos de editais de 120 páginas.</p>
+            <span class="feature-tag">Gargalo de Produtividade</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">💸</div>
+            <h4>R$ 800 / mês</h4>
+            <p>Custo proibitivo de softwares privados de licitação para o engenheiro autônomo ou recém-formado em início de carreira.</p>
+            <span class="feature-tag">Barreira Financeira</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">⚠️</div>
+            <h4>Insegurança Jurídica</h4>
+            <p>Receio de cometer falhas formais na proposta, ser desclassificado ou sofrer penalidades sem respaldo técnico especializado.</p>
+            <span class="feature-tag">Bloqueio Psicológico</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Tempo roubado + Custo abusivo de mercado</strong></span>
+        <span class="footer-nav-cue">Slide 02 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: O MERCADO (TAM, SAM, SOM) -->
+    <section class="slide" id="slide-3" data-title="Mercado" data-speech="Não trazemos números abstratos. O mercado total de contratações públicas supera 150 bilhões por ano. Nosso mercado endereçável na Mútua envolve 12 bilhões em serviços de engenharia. E nosso SOM realista de início — aqui em Mato Grosso e Centro-Oeste — representa 85 milhões em dispensas e pregões de pequeno e médio porte.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 1: Oportunidade • Dimensionamento Realista</span>
+        <span class="slide-num-pill">03 / 12</span>
+      </div>
+      <div class="slide-headline">
+        Fatiando o Mercado: <br>
+        <span class="highlight">Do Bilionário Abstrato à Conquista Realista (SOM).</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-cards">
+          <div class="feature-card" style="border-top: 4px solid var(--text-dim);">
+            <div class="feature-icon-badge" style="background:rgba(255,255,255,0.05); color:var(--text-muted);">TAM</div>
+            <h4>R$ 150+ Bilhões/ano</h4>
+            <p>Volume total de contratações públicas de obras, reformas e serviços técnicos no Brasil (PNCP).</p>
+            <span class="feature-tag" style="color:var(--text-muted); background:rgba(255,255,255,0.08);">Mercado Teórico</span>
+          </div>
+          <div class="feature-card" style="border-top: 4px solid var(--primary);">
+            <div class="feature-icon-badge" style="background:rgba(0,112,243,0.15); color:var(--primary);">SAM</div>
+            <h4>R$ 12 Bilhões/ano</h4>
+            <p>Serviços de engenharia, laudos, projetos e fiscalização acessíveis aos profissionais do Sistema Confea/Crea e Mútua.</p>
+            <span class="feature-tag" style="color:var(--primary); background:rgba(0,112,243,0.15);">Mercado Endereçável</span>
+          </div>
+          <div class="feature-card" style="border-top: 4px solid var(--teal); background: linear-gradient(145deg, var(--bg-surface-card), rgba(0,229,163,0.08));">
+            <div class="feature-icon-badge" style="background:var(--teal-light); color:var(--teal);">SOM</div>
+            <h4>R$ 85 Milhões/ano</h4>
+            <p>Dispensas Eletrônicas e certames prioritários em <strong>Mato Grosso e Centro-Oeste</strong> para o nosso piloto de validação!</p>
+            <span class="feature-tag">Foco de Adoção Imediata</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Banca compra SOM realista, não promessas vazias</strong></span>
+        <span class="footer-nav-cue">Slide 03 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: A SOLUÇÃO (A PONTE DE VALOR) -->
+    <section class="slide" id="slide-4" data-title="A Solução" data-speech="Apresentamos a Ponte de Valor do Mútua ObrasGov: eliminamos semanas de leitura burocrática e entregamos a oportunidade mastigada em 45 segundos. A inteligência artificial analisa o edital, cruza com o acervo técnico do engenheiro e gera a proposta pré-formatada.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 2: A Resposta • A Ponte de Valor</span>
+        <span class="slide-num-pill">04 / 12</span>
+      </div>
+      <div class="slide-headline">
+        A Ponte de Valor: <br>
+        <span class="highlight">Da complexidade de dias à proposta em 45 segundos.</span>
+      </div>
+      <div class="slide-body">
+        <div class="bridge-comparison">
+          <div class="bridge-side old-world">
+            <span style="font-size:0.75rem; font-weight:800; color:var(--red); text-transform:uppercase;">Antes (O Mundo Atual)</span>
+            <h4 style="font-size:1.15rem; color:var(--text-white); margin:8px 0;">Oceano de Ineficiência</h4>
+            <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.45;">Varredura manual em dezenas de sites, leitura de 120 páginas de regras jurídicas e risco constante de desclassificação formal.</p>
+          </div>
+          <div class="bridge-arrow">➔</div>
+          <div class="bridge-side new-world">
+            <span style="font-size:0.75rem; font-weight:800; color:var(--teal); text-transform:uppercase;">Depois (Com Mútua ObrasGov)</span>
+            <h4 style="font-size:1.15rem; color:var(--teal); margin:8px 0;">Curadoria em 45 Segundos</h4>
+            <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.45;">Oportunidade certa no WhatsApp/Portal, raio-X resumido do objeto, cálculo de risco e minuta pronta conforme a Lei 14.133.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Uberização da contratação pública para o associado</strong></span>
+        <span class="footer-nav-cue">Slide 04 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: O PRODUTO (O "SKATE" - REGRA DAS 3 FEATURES) -->
+    <section class="slide" id="slide-5" data-title="O Produto" data-speech="Seguindo a regra de ouro do Mútua Inova+, construímos o nosso 'Skate' sem perfumarias, focado em apenas 3 funcionalidades essenciais: 1) Radar Inteligente que separa Dispensas, Modalidades da 14.133 e Estatais; 2) Raio-X com minuta pronta por IA; e 3) Apoio Financeiro da Mútua para equipamentos e capital de giro.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 2: A Resposta • O 'Skate' do MVP</span>
+        <span class="slide-num-pill">05 / 12</span>
+      </div>
+      <div class="slide-headline">
+        O 'Skate' do Mútua ObrasGov: <br>
+        <span class="highlight">Apenas 3 Funcionalidades Críticas que Resolvem a Dor.</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-cards">
+          <div class="feature-card">
+            <div class="feature-icon-badge">🎯</div>
+            <h4>1. Radar Segmentado</h4>
+            <p>Filtro por Dispensas (< R$ 119k), Inexigibilidades, Pregão/Concorrência e Empresas Públicas (Lei 13.303).</p>
+            <span class="feature-tag">Federal • Estadual • Municipal</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">⚡</div>
+            <h4>2. Raio-X & Minuta de Proposta</h4>
+            <p>Tradução do edital em 45 segundos com exigências de ART, prazos e geração automática da minuta de proposta.</p>
+            <span class="feature-tag">Sem Risco de Desclassificação</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">💰</div>
+            <h4>3. Apoio EquipMútua & Giro</h4>
+            <p>Simulação e liberação de auxílio reembolsável para comprar kits técnicos (drone/BIM) e capital de giro para o contrato.</p>
+            <span class="feature-tag">Lastro no Contrato Público</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>O MVP mais enxuto e poderoso do desafio</strong></span>
+        <span class="footer-nav-cue">Slide 05 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: DIFERENCIAIS (POR QUE VENCER) -->
+    <section class="slide" id="slide-6" data-title="Diferenciais" data-speech="Por que nós vencemos qualquer concorrente privado? Porque os portais privados cobram assinaturas caras e só mandam o arquivo em PDF. Nós somos da Mútua: o acesso é gratuito, temos integração com o acervo do CREA e lastreamos a execução com as linhas de crédito da própria instituição.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 2: A Resposta • Diferenciais Competitivos</span>
+        <span class="slide-num-pill">06 / 12</span>
+      </div>
+      <div class="slide-headline">
+        Vantagem Demonstrada vs Concorrentes: <br>
+        <span class="highlight">Evidências e Moat Institucional Imbatível.</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-cards">
+          <div class="feature-card">
+            <div class="feature-icon-badge">🛡️</div>
+            <h4>Custo Zero ao Associado</h4>
+            <p>Enquanto plataformas comerciais cobram de R$ 3.600 a R$ 9.600/ano, o Mútua ObrasGov é benefício institucional direto.</p>
+            <span class="feature-tag">Economia Real</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">🔗</div>
+            <h4>Acervo CREA-MT Integrado</h4>
+            <p>Cruzamento direto com o histórico de ARTs do profissional, sugerindo certames com 90%+ de compatibilidade técnica.</p>
+            <span class="feature-tag">Vantagem Injusta</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">🤝</div>
+            <h4>Garantia & Giro Mútua</h4>
+            <p>Nenhuma outra plataforma do mercado consegue financiar o contrato ou emitir a garantia contratual com spread mutualista.</p>
+            <span class="feature-tag">Ecossistema Fechado</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Moat impossível de ser copiado por big techs externas</strong></span>
+        <span class="footer-nav-cue">Slide 06 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: O MODELO DE NEGÓCIO (VALOR EM CICLO) -->
+    <section class="slide" id="slide-7" data-title="Modelo de Negócio" data-speech="Este é o verdadeiro Ponto de Ouro e o Valor em Ciclo exigido pelo Mútua Inova+. Não cobramos do associado. O associado ganha a obra pública; a Mútua empresta os recursos reembolsáveis com spread sustentável; e o município recebe a obra executada no prazo. O ciclo se retroalimenta.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 3: O Negócio • O Fluxo de Valor Duplo</span>
+        <span class="slide-num-pill">07 / 12</span>
+      </div>
+      <div class="slide-headline">
+        O Ponto de Ouro: <br>
+        <span class="highlight">Geração de Valor em Ciclo sem Cobrança Adicional.</span>
+      </div>
+      <div class="slide-body">
+        <div class="value-loop-box">
+          <div class="loop-actor">
+            <div style="font-size:2rem; margin-bottom:6px;">👷‍♂️</div>
+            <h4>O Associado</h4>
+            <p>Ganha o contrato de R$ 50k a R$ 300k, constrói acervo e executa sem tirar dinheiro do bolso.</p>
+          </div>
+          <div class="loop-actor" style="border-color:var(--cyan); background:rgba(0,210,255,0.06);">
+            <div style="font-size:2rem; margin-bottom:6px;">🏛️</div>
+            <h4 style="color:var(--cyan);">A Mútua</h4>
+            <p>Monetiza pelo giro dos fundos reembolsáveis com risco quase zero e atrai novos associados pagantes.</p>
+          </div>
+          <div class="loop-actor">
+            <div style="font-size:2rem; margin-bottom:6px;">🏢</div>
+            <h4>O Município / Estado</h4>
+            <p>Elimina licitações desertas e recebe obras públicas executadas com qualidade por profissionais registrados.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>100% alinhado ao Desafio de Ideação do Mútua Inova+</strong></span>
+        <span class="footer-nav-cue">Slide 07 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TRAÇÃO E VALIDAÇÃO REAL EM MT -->
+    <section class="slide" id="slide-8" data-title="Tração & Piloto" data-speech="Não ficamos apenas na teoria. Realizamos a validação aqui em Mato Grosso com 30 engenheiros voluntários de Cuiabá, Rondonópolis, Várzea Grande e Sinop. Varremos oportunidades reais da SINFRA-MT e prefeituras, e 8 profissionais já estruturaram propostas para certames locais.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 3: O Negócio • Evidências Reais de Tração</span>
+        <span class="slide-num-pill">08 / 12</span>
+      </div>
+      <div class="slide-headline">
+        Validação em Mato Grosso: <br>
+        <span class="highlight">O 'Mágico de Oz' com 30 Mutualistas em Campo.</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-cards">
+          <div class="feature-card">
+            <div class="feature-icon-badge">📍</div>
+            <h4>30 Engenheiros Piloto</h4>
+            <p>Grupo de validação em Mato Grosso (Cuiabá, Rondonópolis, Várzea Grande e Sinop) com testes práticos de editais.</p>
+            <span class="feature-tag">Mato Grosso (MT)</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">📊</div>
+            <h4>80% de Revelação</h4>
+            <p>8 em cada 10 entrevistados desconheciam que dispensas eletrônicas da Lei 14.133 são 100% online e acessíveis.</p>
+            <span class="feature-tag">Demanda Comprovada</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">📝</div>
+            <h4>8 Propostas Pré-Montadas</h4>
+            <p>Mutualistas que nunca tinham disputado montaram propostas para dispensas reais da SINFRA-MT e prefeituras de MT.</p>
+            <span class="feature-tag">Conversão Real de 26,6%</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Tração real em MT supera projeções abstratas</strong></span>
+        <span class="footer-nav-cue">Slide 08 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: GO-TO-MARKET (DO SKATE AO CARRO) -->
+    <section class="slide" id="slide-9" data-title="Go-To-Market" data-speech="Nosso Go-To-Market segue o modelo ensinado no Mútua Inova: do skate ao patinete e ao carro. Começamos dominando Mato Grosso; escalamos para a Regional Centro-Oeste nos primeiros 6 meses; e integramos as 27 regionais da Mútua até 2027.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 3: O Negócio • Escala Progressiva</span>
+        <span class="slide-num-pill">09 / 12</span>
+      </div>
+      <div class="slide-headline">
+        Go-To-Market: <br>
+        <span class="highlight">Do Piloto Regional MT à Escala Nacional das 27 Regionais.</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-cards">
+          <div class="feature-card">
+            <div class="feature-icon-badge">🛹</div>
+            <h4>Fase 1: O Skate (Meses 1 a 3)</h4>
+            <p>Consolidação do piloto em <strong>Mato Grosso</strong> com 100 mutualistas ativos e parceria institucional CREA-MT / AMM-MT.</p>
+            <span class="feature-tag">Domínio Local</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">🛴</div>
+            <h4>Fase 2: O Patinete (Meses 4 a 8)</h4>
+            <p>Expansão para a região Centro-Oeste (MT, MS, GO, DF) com 1.000 associados e integração dos conectores do PNCP.</p>
+            <span class="feature-tag">Expansão Regional</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">🚗</div>
+            <h4>Fase 3: O Carro (Ano 2)</h4>
+            <p>Disponibilização oficial no portal nacional da Mútua para as 27 caixas regionais como benefício padrão da anuidade.</p>
+            <span class="feature-tag">Escala Nacional</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Crescimento sustentado sem queimar capital</strong></span>
+        <span class="footer-nav-cue">Slide 09 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: O TIME -->
+    <section class="slide" id="slide-10" data-title="Time" data-speech="Por que nós? Ismael e Rogério unem a vivência prática da engenharia em Mato Grosso, o conhecimento profundo das dores dos mutualistas e a capacidade técnica de execução ágil. Não somos teóricos de palco: vivemos a realidade do canteiro de obras e dos contratos públicos.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 3: O Negócio • Capacidade de Execução</span>
+        <span class="slide-num-pill">10 / 12</span>
+      </div>
+      <div class="slide-headline">
+        O Time: <br>
+        <span class="highlight">Engenharia na Prática e Conexão Real com a Mútua-MT.</span>
+      </div>
+      <div class="slide-body">
+        <div class="hero-stat-duo">
+          <div class="stat-hero-card">
+            <div style="font-size:2.5rem; margin-bottom:8px;">👷‍♂️</div>
+            <div class="stat-hero-label">Eng. Ismael</div>
+            <div class="stat-hero-sub" style="font-size:0.92rem;">Engenharia prática, articulação de processos técnicos e domínio das rotinas de obras públicas e contratações do estado.</div>
+            <span class="feature-tag" style="margin-top:12px;">CREA-MT • Mútua-MT</span>
+          </div>
+          <div class="stat-hero-card">
+            <div style="font-size:2.5rem; margin-bottom:8px;">📐</div>
+            <div class="stat-hero-label">Eng. Rogério</div>
+            <div class="stat-hero-sub" style="font-size:0.92rem;">Estratégia operacional, gestão de acervos técnicos e conexão com as demandas reais de autônomos e pequenos escritórios.</div>
+            <span class="feature-tag" style="margin-top:12px;">CREA-MT • Mútua-MT</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>Capacidade comprovada de entrega e liderança local</strong></span>
+        <span class="footer-nav-cue">Slide 10 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: SUSTENTABILIDADE FINANCEIRA (3 ANOS) -->
+    <section class="slide" id="slide-11" data-title="Financials" data-speech="Nossa projeção financeira é lógica e conservadora. No ano 1 operamos com custo marginal zero usando ferramentas no-code e infraestrutura já existente. No ano 2 ativamos mais de 15 milhões em empréstimos de auxílio reembolsável com retorno direto à Mútua. E no ano 3 a operação se sustenta nacionalmente.">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 3: O Negócio • Viabilidade em 3 Anos</span>
+        <span class="slide-num-pill">11 / 12</span>
+      </div>
+      <div class="slide-headline">
+        Sustentabilidade Financeira: <br>
+        <span class="highlight">Crescimento com Lastro e Sem Custo ao Associado.</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-cards">
+          <div class="feature-card">
+            <div class="feature-icon-badge">📅</div>
+            <h4>Ano 1 (Piloto MT)</h4>
+            <p>150 associados ativos disputando certames. R$ 2,5M em contratos intermediados. Custo de infraestrutura inferior a R$ 20k.</p>
+            <span class="feature-tag">Validação com Breakeven</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">📈</div>
+            <h4>Ano 2 (Centro-Oeste)</h4>
+            <p>1.200 associados ativos. R$ 18M em contratos públicos. Ativação de R$ 4,5M em linhas EquipMútua e Capital de Giro.</p>
+            <span class="feature-tag">Giro de Recursos Mútua</span>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-badge">🏆</div>
+            <h4>Ano 3 (Nacional)</h4>
+            <p>5.000+ engenheiros. Mais de R$ 80M movimentados em contratações públicas para a engenharia brasileira.</p>
+            <span class="feature-tag">Sustentabilidade Plena</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint">Gatilho: <strong>A Mútua ganha novos associados e giro seguro de fundos</strong></span>
+        <span class="footer-nav-cue">Slide 11 de 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: THE ASK (O CONVITE À BANCA EXAMINADORA) -->
+    <section class="slide" id="slide-12" data-title="The Ask" data-speech="Para encerrar, nosso pedido à banca examinadora não é apenas um obrigado. Nós convidamos a Mútua a ser nossa parceira oficial nesse piloto: queremos a chancela institucional para rodar o piloto oficial com os 30 mutualistas em Mato Grosso e a integração técnica com o CREA-MT. Vamos juntos fazer da Mútua o maior hub de contratações públicas de engenharia do Brasil!">
+      <div class="slide-meta-row">
+        <span class="slide-phase-pill">Fase 4: A Decisão • The Ask (O Pedido & Convite)</span>
+        <span class="slide-num-pill">12 / 12</span>
+      </div>
+      <div class="slide-headline">
+        Ao final desta apresentação, <br>
+        <span class="highlight">queremos que a banca do Mútua Inova+...</span>
+      </div>
+      <div class="slide-body">
+        <div class="ask-box-container">
+          <div class="ask-statement-box">
+            <div class="ask-statement-quote">
+              "Aprove o Mútua ObrasGov para a etapa final e autorize o Piloto Oficial Integrado em Mato Grosso."
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.5;">
+              Nossa meta: nos próximos 6 meses, viabilizar <strong>R$ 1,5 milhão em contratos públicos</strong> executados por mutualistas do CREA-MT, ativando as linhas de auxílio reembolsável e comprovando o modelo para todo o Brasil.
+            </p>
+          </div>
+          <div class="stat-hero-card" style="display:flex; flex-direction:column; justify-content:center;">
+            <h4 style="font-size:1.1rem; color:var(--text-white); margin-bottom:14px;">O Que Precisamos da Mútua:</h4>
+            <div class="ask-checklist">
+              <div class="ask-check-item">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Chancela oficial para o Piloto MT</span>
+              </div>
+              <div class="ask-check-item">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Apoio de TI para integração CREA-MT</span>
+              </div>
+              <div class="ask-check-item">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Esteira ágil para EquipMútua & Giro</span>
+              </div>
+            </div>
+            <div style="margin-top:20px;">
+              <a href="PORTAL_MUTUA_OBRASGOV_MVP.html" target="_blank" class="btn-action active" style="width:100%; justify-content:center; padding:10px;">
+                🚀 Testar o MVP ao Vivo com a Banca
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-highlight-hint" style="color:var(--teal);">Call to Action: <strong>Transforme a Mútua no Maior Motor de Contratos da Engenharia!</strong></span>
+        <span class="footer-nav-cue">Muito obrigado! (Ismael & Rogério)</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SPEAKER NOTES DRAWER (GATILHOS DE FALA) -->
+  <div class="speaker-drawer" id="speakerDrawer">
+    <div class="speaker-drawer-header">
+      <span class="speaker-drawer-title">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+        Gatilho do Orador (O Que Falar neste Slide)
+      </span>
+      <span class="speaker-time-hint" id="speakerTimeHint">Tempo Alvo: 15 segundos</span>
+    </div>
+    <div class="speaker-notes-content" id="speakerNotesText">
+      Carregando notas do orador...
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <footer class="pitch-bottom-bar">
+    <div class="slide-dots" id="dotsContainer">
+      <!-- Injetado via JS -->
+    </div>
+
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span style="font-size:0.8rem; color:var(--text-muted); font-family:'JetBrains Mono', monospace;" id="slideCounter">
+        01 / 12
+      </span>
+      <div class="nav-arrow-group">
+        <button class="nav-btn" onclick="prevSlide()" title="Slide Anterior (←)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="nav-btn" onclick="nextSlide()" title="Próximo Slide (→ ou Espaço)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+    let timerSeconds = 180; // 3 minutos
+    let timerInterval = null;
+    let timerRunning = false;
+    let speakerNotesOpen = false;
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      buildDots();
+      updateSlideView();
+    });
+
+    function buildDots() {
+      const container = document.getElementById('dotsContainer');
+      container.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.className = `slide-dot ${i === 1 ? 'active' : ''}`;
+        dot.title = `Ir para o Slide ${i}`;
+        dot.onclick = () => goToSlide(i);
+        container.appendChild(dot);
+      }
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      currentSlide = n;
+      updateSlideView();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlideView();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlideView();
+      }
+    }
+
+    function updateSlideView() {
+      // Slides
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        const sNum = idx + 1;
+        s.classList.remove('active', 'prev');
+        if (sNum === currentSlide) {
+          s.classList.add('active');
+        } else if (sNum < currentSlide) {
+          s.classList.add('prev');
+        }
+      });
+
+      // Dots
+      document.querySelectorAll('.slide-dot').forEach((d, idx) => {
+        d.classList.toggle('active', (idx + 1) === currentSlide);
+      });
+
+      // Progress Bar
+      const progressPercent = (currentSlide / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+      // Counter
+      const padCurrent = String(currentSlide).padStart(2, '0');
+      const padTotal = String(totalSlides).padStart(2, '0');
+      document.getElementById('slideCounter').innerText = `${padCurrent} / ${padTotal}`;
+
+      // Speaker Notes
+      const activeSlideEl = document.getElementById(`slide-${currentSlide}`);
+      const speech = activeSlideEl ? activeSlideEl.getAttribute('data-speech') : '';
+      document.getElementById('speakerNotesText').innerText = speech || 'Sem notas para este slide.';
+
+      // Target speech times
+      const timeHints = [
+        "00:00 a 00:25 (Gancho)",
+        "00:25 a 00:45 (A Dor)",
+        "00:45 a 01:05 (Mercado SOM MT)",
+        "01:05 a 01:25 (Ponte de Valor)",
+        "01:25 a 01:45 (3 Features)",
+        "01:45 a 02:00 (Por que Vencer)",
+        "02:00 a 02:15 (Valor em Ciclo)",
+        "02:15 a 02:30 (Piloto MT)",
+        "02:30 a 02:45 (Go to Market)",
+        "02:45 a 02:50 (Time)",
+        "02:50 a 02:55 (Financeiro)",
+        "02:55 a 03:00 (The Ask Final)"
+      ];
+      document.getElementById('speakerTimeHint').innerText = `Tempo Alvo: ${timeHints[currentSlide - 1] || '15s'}`;
+    }
+
+    // CRONÔMETRO
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerPlayIcon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+      } else {
+        timerRunning = true;
+        document.getElementById('timerPlayIcon').innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            document.getElementById('timerPlayIcon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 180;
+      renderTimer();
+      document.getElementById('timerPlayIcon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+    }
+
+    function renderTimer() {
+      const min = Math.floor(timerSeconds / 60);
+      const sec = timerSeconds % 60;
+      const display = `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+      const el = document.getElementById('timerCount');
+      el.innerText = display;
+
+      el.classList.remove('warning', 'danger');
+      if (timerSeconds <= 45 && timerSeconds > 15) {
+        el.classList.add('warning');
+      } else if (timerSeconds <= 15) {
+        el.classList.add('danger');
+      }
+    }
+
+    function toggleSpeakerNotes() {
+      speakerNotesOpen = !speakerNotesOpen;
+      const drawer = document.getElementById('speakerDrawer');
+      const btn = document.getElementById('btnNotes');
+      drawer.classList.toggle('open', speakerNotesOpen);
+      btn.classList.toggle('active', speakerNotesOpen);
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // TECLAS DE ATALHO
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 's') {
+        toggleSpeakerNotes();
+      } else if (e.key.toLowerCase() === 't') {
+        toggleTimer();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullScreen();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Arquivos pesados (> 50MB) que excedem ou chegam perto do limite do GitHub
+*.pdf
+.DS_Store
+Thumbs.db

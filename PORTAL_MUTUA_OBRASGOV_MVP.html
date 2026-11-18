@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mútua ObrasGov | Hub Nacional de Oportunidades Públicas</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #004b87;
+      --primary-hover: #003663;
+      --primary-light: #e8f1f8;
+      --teal: #00a896;
+      --teal-dark: #028071;
+      --teal-light: #e6f7f5;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-focus: #004b87;
+      
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      
+      --fed-badge: #1e3a8a;
+      --fed-badge-bg: #dbeafe;
+      --est-badge: #065f46;
+      --est-badge-bg: #d1fae5;
+      --mun-badge: #92400e;
+      --mun-badge-bg: #fef3c7;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Utility Bar */
+    .top-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0, 75, 135, 0.25);
+    }
+
+    .brand-titles h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-titles span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: block;
+    }
+
+    .badge-inova {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 168, 150, 0.2);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ia-status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .ia-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
+    }
+
+    .avatar-circ {
+      width: 36px;
+      height: 36px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .user-info-text {
+      font-size: 0.82rem;
+      line-height: 1.2;
+    }
+
+    .user-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .user-crea {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+    }
+
+    /* 6 Territórios Banner */
+    .territorios-strip {
+      background: linear-gradient(135deg, #003663, #005696);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      color: white;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .territorios-strip::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(0, 168, 150, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .strip-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .strip-counter {
+      background: rgba(255,255,255,0.15);
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .territorios-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .ter-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .ter-badge:hover, .ter-badge.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .ter-badge .ter-num {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background: #0284c7;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .ter-badge.special .ter-num {
+      background: var(--teal);
+    }
+
+    .ter-badge h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ter-badge p {
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Hero & AI Search Box */
+    .search-section {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-title-wrap {
+      margin-bottom: 20px;
+    }
+
+    .search-title-wrap h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .search-title-wrap p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* AI Search Input */
+    .ai-search-box {
+      display: flex;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      align-items: center;
+      transition: all 0.2s ease;
+      margin-bottom: 16px;
+    }
+
+    .ai-search-box:focus-within {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(0, 75, 135, 0.12);
+    }
+
+    .ai-icon-pulse {
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+    }
+
+    .ai-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      padding: 8px 4px;
+    }
+
+    .ai-search-input::placeholder {
+      color: var(--text-light);
+    }
+
+    .btn-search {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.2s ease;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-search:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Quick Filter Chips */
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Federation Segmented Toggle (Municipal / Estadual / Federal) */
+    .sphere-selector-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      background: var(--surface);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .sphere-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sphere-tab {
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sphere-tab:hover {
+      color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .sphere-tab.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .sphere-tab.active.tab-fed {
+      background: #1e3a8a;
+    }
+
+    .sphere-tab.active.tab-est {
+      background: #065f46;
+    }
+
+    .sphere-tab.active.tab-mun {
+      background: #92400e;
+    }
+
+    .sphere-tab .badge-count {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .sphere-stats {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sphere-stats strong {
+      color: var(--text-main);
+    }
+
+    /* Content Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Sidebar: Filters */
+    .filter-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .filter-panel h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filter-group {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .filter-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .filter-checkbox input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .filter-checkbox span.count {
+      margin-left: auto;
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    /* Cards Grid */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .opp-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .opp-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .opp-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge-sphere {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-sphere.federal {
+      background: var(--fed-badge-bg);
+      color: var(--fed-badge);
+    }
+
+    .badge-sphere.estadual {
+      background: var(--est-badge-bg);
+      color: var(--est-badge);
+    }
+
+    .badge-sphere.municipal {
+      background: var(--mun-badge-bg);
+      color: var(--mun-badge);
+    }
+
+    .badge-type {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-matching {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .opp-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .opp-value span {
+      display: block;
+      font-size: 0.68rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .opp-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .opp-agency {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* AI Executive Summary Box in Card */
+    .ai-summary-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--teal);
+      padding: 10px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 16px;
+      font-size: 0.83rem;
+      color: var(--text-main);
+    }
+
+    .ai-summary-box strong {
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .opp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meta-details {
+      display: flex;
+      gap: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .btn-primary-card {
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 75, 135, 0.2);
+    }
+
+    .btn-primary-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 75, 135, 0.3);
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      animation: modalSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalSlide {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 10;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .btn-close {
+      background: var(--surface-alt);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .btn-close:hover {
+      background: var(--border);
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    .raio-x-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .raio-box {
+      background: var(--surface-alt);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .raio-box h5 {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .raio-box p {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-section {
+      margin-bottom: 24px;
+    }
+
+    .modal-section h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      font-size: 0.88rem;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-list li span.badge-ok {
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    .consorcio-callout {
+      background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .consorcio-callout h5 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 4px;
+    }
+
+    .consorcio-callout p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .modal-footer {
+      padding: 18px 28px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .territorios-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .territorios-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sphere-selector-bar {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .raio-x-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="brand-wrap">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">M</div>
+        <div class="brand-titles">
+          <h1>Mútua ObrasGov <span class="badge-inova">Inova+ 2ª Fase</span></h1>
+          <span>Portal Nacional de Contratações Públicas para Mutualistas</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="ia-status-pill">
+        <span class="ia-dot"></span>
+        <span>Rastreador IA Ativo: 14.820 editais monitorados</span>
+      </div>
+
+      <div class="user-profile">
+        <div class="avatar-circ">IR</div>
+        <div class="user-info-text">
+          <div class="user-name">Eng. Ismael & Rogério</div>
+          <div class="user-crea">CREA-MT 28410/D • Mutualistas Mútua-MT</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Barra de Filtros Geográficos e Abrangência Regional -->
+    <section class="search-section" style="padding: 16px 24px; margin-bottom: 20px; background: #ffffff; border-left: 4px solid var(--primary);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; background: var(--primary-light); color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-main);">Abrangência Geográfica de Atuação</h4>
+            <p style="font-size: 0.76rem; color: var(--text-muted);">Defina onde você tem interesse em prestar serviços e executar contratos</p>
+          </div>
+        </div>
+
+        <!-- Seletor Rápido de Raio / Escopo -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <button class="chip-btn active" id="geo-brasil" onclick="filtrarGeo('brasil', this)">🇧🇷 Todo o Brasil</button>
+          <button class="chip-btn" id="geo-regiao" onclick="filtrarGeo('centro-oeste', this)">Região Centro-Oeste</button>
+          <button class="chip-btn" id="geo-estado" onclick="filtrarGeo('mt', this)">Apenas MT (Mato Grosso)</button>
+          <button class="chip-btn" id="geo-remoto" onclick="filtrarGeo('remoto', this)" style="border-color: #00a896; color: #0f766e;">💻 Projetos Remotos (Sem Deslocamento)</button>
+        </div>
+
+        <!-- Dropdowns de Região e UF -->
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <select id="selectRegiao" onchange="selecionarRegiaoDropdown(this.value)" style="padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); font-weight: 600; color: var(--text-main);">
+            <option value="todas">Todas as Regiões</option>
+            <option value="centro-oeste" selected>Centro-Oeste</option>
+            <option value="sudeste">Sudeste</option>
+            <option value="sul">Sul</option>
+            <option value="nordeste">Nordeste</option>
+            <option value="norte">Norte</option>
+          </select>
+
+          <select id="selectUF" onchange="selecionarUFDropdown(this.value)" style="padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); font-weight: 600; color: var(--text-main);">
+            <option value="todas">Todos os Estados (UF)</option>
+            <option value="MT" selected>MT - Mato Grosso</option>
+            <option value="MS">MS - Mato Grosso do Sul</option>
+            <option value="GO">GO - Goiás</option>
+            <option value="DF">DF - Distrito Federal</option>
+            <option value="SP">SP - São Paulo</option>
+            <option value="PR">PR - Paraná</option>
+            <option value="RO">RO - Rondônia</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Search & Prompt Box -->
+    <section class="search-section">
+      <div class="search-title-wrap">
+        <h2>Radar de Oportunidades com Inteligência Artificial</h2>
+        <p>A IA varre continuamente portais federais (PNCP/Compras.gov), estaduais (Sistemas Estaduais) e municipais (Diários e Prefeituras).</p>
+      </div>
+
+      <div class="ai-search-box">
+        <span class="ai-icon-pulse">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A7.003 7.003 0 0 1 5.07 11H5a1 1 0 0 1 0-2h.07A7.003 7.003 0 0 1 11 3.07V3a1 1 0 0 1 2 0v.07A7.003 7.003 0 0 1 18.93 9H19a1 1 0 0 1 0 2h-.07A7.003 7.003 0 0 1 13 16.93z"/></svg>
+        </span>
+        <input type="text" id="aiInput" class="ai-search-input" placeholder="Pergunte à IA: Ex: 'Encontre dispensas eletrônicas para reforma de UBS ou laudo elétrico de baixa complexidade'... " />
+        <button class="btn-search" onclick="filtrarCards('ai')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Buscar com IA
+        </button>
+      </div>
+
+      <!-- Quick Chips -->
+      <div class="quick-filters">
+        <span class="filter-label">Filtros Rápidos:</span>
+        <button class="chip-btn active" onclick="filtrarArea('todas', this)">Todas as Engenharias</button>
+        <button class="chip-btn" onclick="filtrarArea('civil', this)">Engenharia Civil</button>
+        <button class="chip-btn" onclick="filtrarArea('eletrica', this)">Engenharia Elétrica</button>
+        <button class="chip-btn" onclick="filtrarArea('sst', this)">Segurança do Trabalho (SST)</button>
+        <button class="chip-btn" onclick="filtrarArea('mecanica', this)">Mecânica</button>
+        <button class="chip-btn" onclick="filtrarArea('agronomia', this)">Agronomia / Ambiental</button>
+      </div>
+    </section>
+
+    <!-- Esferas Federativas (Federal / Estadual / Municipal) -->
+    <div class="sphere-selector-bar">
+      <div class="sphere-tabs">
+        <button class="sphere-tab active" onclick="filtrarEsfera('todas', this)">
+          Todas as Esferas
+          <span class="badge-count">1.482</span>
+        </button>
+        <button class="sphere-tab tab-fed" onclick="filtrarEsfera('federal', this)">
+          🏛️ Federal (União / PNCP)
+          <span class="badge-count">512</span>
+        </button>
+        <button class="sphere-tab tab-est" onclick="filtrarEsfera('estadual', this)">
+          🏢 Estadual (Gov / Secretarias)
+          <span class="badge-count">420</span>
+        </button>
+        <button class="sphere-tab tab-mun" onclick="filtrarEsfera('municipal', this)">
+          🏡 Municipal (Prefeituras)
+          <span class="badge-count">550</span>
+        </button>
+      </div>
+
+      <div class="sphere-stats">
+        Mostrando <strong id="contagemVisivel">4</strong> oportunidades curadas para seu perfil de <strong>Eng. Civil</strong>
+      </div>
+    </div>
+
+    <!-- Main Grid Content -->
+    <div class="main-grid">
+
+      <!-- Left Filters -->
+      <aside class="filter-panel">
+        <h3>
+          Filtros Refinados
+          <small style="font-size:0.75rem; color:var(--teal); cursor:pointer;" onclick="limparFiltros()">Limpar</small>
+        </h3>
+
+        <div class="filter-group">
+          <label>Regime & Modalidade Jurídica</label>
+          <div style="font-size: 0.7rem; font-weight: 800; color: var(--teal-dark); text-transform: uppercase; margin-bottom: 6px;">1. Contratação Direta (Sem Licitação)</div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="mod-dispensa" onchange="aplicarFiltros()">
+            <span>Dispensa Eletrônica (< R$ 119k)</span>
+            <span class="count">320</span>
+          </div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="mod-inexigibilidade" onchange="aplicarFiltros()">
+            <span>Inexigibilidade (Notória Espec.)</span>
+            <span class="count">45</span>
+          </div>
+
+          <div style="font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase; margin: 10px 0 6px 0;">2. Modalidades (Lei 14.133/21)</div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="mod-pregao" onchange="aplicarFiltros()">
+            <span>Pregão Eletrônico (Serviços Comuns)</span>
+            <span class="count">640</span>
+          </div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="mod-concorrencia" onchange="aplicarFiltros()">
+            <span>Concorrência Pública (Obras/Especiais)</span>
+            <span class="count">180</span>
+          </div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="mod-concurso" onchange="aplicarFiltros()">
+            <span>Concurso / Diálogo Competitivo</span>
+            <span class="count">24</span>
+          </div>
+
+          <div style="font-size: 0.7rem; font-weight: 800; color: #b45309; text-transform: uppercase; margin: 10px 0 6px 0;">3. Estatais (Lei 13.303/16)</div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="mod-estatais" onchange="aplicarFiltros()">
+            <span>Empresas Públicas / Estatais</span>
+            <span class="count">92</span>
+          </div>
+        </div>
+
+        <!-- Grupo de Filtro de Localização na Sidebar -->
+        <div class="filter-group">
+          <label>Localização & Logística</label>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="loc-minha-regiao" onchange="aplicarFiltros()">
+            <span>Minha Regional (MT - Mato Grosso)</span>
+            <span class="count">4</span>
+          </div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="loc-outras" onchange="aplicarFiltros()">
+            <span>Outras Regionais / Brasil</span>
+            <span class="count">2</span>
+          </div>
+          <div class="filter-checkbox">
+            <input type="checkbox" id="loc-somente-remoto" onchange="aplicarFiltros()">
+            <span>💻 Apenas Remoto / Digital</span>
+            <span class="count">3</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Compatibilidade com seu Acervo</label>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="match-90" onchange="aplicarFiltros()">
+            <span>Alta compatibilidade (> 90%)</span>
+          </div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="match-consorcio" onchange="aplicarFiltros()">
+            <span>Requer Consórcio Mútua</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Apoio Financeiro Mútua</label>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="credito-elegivel" onchange="aplicarFiltros()">
+            <span>Elegível a EquipMútua & Giro</span>
+          </div>
+          <div class="filter-checkbox">
+            <input type="checkbox" checked id="garantia-elegivel" onchange="aplicarFiltros()">
+            <span>Garantia Contratual Mútua</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Opportunities List -->
+      <section class="cards-list" id="cardsContainer">
+
+        <!-- Card 1: Municipal (Dispensa de UBS - MT / Centro-Oeste) -->
+        <article class="opp-card" data-esfera="municipal" data-area="civil" data-regiao="centro-oeste" data-uf="MT" data-remoto="false">
+          <div class="opp-card-header">
+            <div class="badges-row">
+              <span class="badge-sphere municipal">Municipal • MT</span>
+              <span class="badge-type">Dispensa Eletrônica • Lei 14.133</span>
+              <span class="badge-matching">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                96% Compatível
+              </span>
+            </div>
+            <div class="opp-value">
+              R$ 84.500,00
+              <span>Valor Estimado</span>
+            </div>
+          </div>
+
+          <h3 class="opp-title">Elaboração de Projeto Executivo e Laudo de Reforma da Unidade Básica de Saúde (UBS Central)</h3>
+          <div class="opp-agency">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h1m4 0h1m-6 4h1m4 0h1"></path></svg>
+            Prefeitura Municipal de Rondonópolis - MT • Centro-Oeste
+          </div>
+
+          <div class="ai-summary-box">
+            <strong>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              Raio-X Gerado por IA
+            </strong>
+            Dispensa simples da Lei 14.133. Exige registro ativo no CREA-MT e 1 ART de projeto predial. Vistoria técnica presencial obrigatória na UBS Central antes da entrega do projeto executivo.
+          </div>
+
+          <div class="opp-meta">
+            <div class="meta-details">
+              <span class="meta-item">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Abertura: <strong>Em 4 dias (03/Nov)</strong>
+              </span>
+              <span class="meta-item" style="color:#0f766e; font-weight:700;">
+                📍 Rondonópolis/MT • Presencial
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-secondary" style="border-color:#10b981; color:#047857;" onclick="abrirModalCredito('Dispensa UBS Rondonópolis', 'R$ 84.500')">
+                🌱 Sem Capital? Financiar Kit & Giro
+              </button>
+              <button class="btn-secondary" onclick="abrirModalConsorcio('Dispensa UBS Rondonópolis')">
+                👥 Consórcio Mútua
+              </button>
+              <button class="btn-primary-card" onclick="abrirModalEdital('Dispensa UBS Rondonópolis', 'R$ 84.500,00', 'Prefeitura de Rondonópolis/MT', 'Municipal')">
+                ✨ Ver Análise de IA & Proposta
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Estadual (SINFRA-MT / Centro-Oeste) -->
+        <article class="opp-card" data-esfera="estadual" data-area="civil" data-regiao="centro-oeste" data-uf="MT" data-remoto="false">
+          <div class="opp-card-header">
+            <div class="badges-row">
+              <span class="badge-sphere estadual">Estadual • MT</span>
+              <span class="badge-type">Pregão Eletrônico (SIAG/MT)</span>
+              <span class="badge-matching">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                88% Compatível (Consórcio)
+              </span>
+            </div>
+            <div class="opp-value">
+              R$ 340.000,00
+              <span>Valor Homologado</span>
+            </div>
+          </div>
+
+          <h3 class="opp-title">Serviços Técnicos Especializados de Fiscalização e Supervisão de Obras Rodoviárias e Drenagem na MT-242</h3>
+          <div class="opp-agency">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path></svg>
+            SINFRA-MT - Secretaria de Estado de Infraestrutura e Logística de Mato Grosso
+          </div>
+
+          <div class="ai-summary-box">
+            <strong>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              Raio-X Gerado por IA
+            </strong>
+            Exige Engenheiro Civil sênior e apoio de Engenharia Ambiental. A Mútua-MT pré-aprovou linha de capital de giro de até R$ 50 mil para custeio inicial dos primeiros 60 dias de medição e deslocamento.
+          </div>
+
+          <div class="opp-meta">
+            <div class="meta-details">
+              <span class="meta-item">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Disputa: <strong>08/Nov às 10:00</strong>
+              </span>
+              <span class="meta-item" style="color:#0f766e; font-weight:700;">
+                📍 Cuiabá / MT-242 (MT) • Presencial
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-secondary" onclick="abrirModalConsorcio('Supervisão SINFRA-MT')">
+                👥 Consórcio c/ Ambiental
+              </button>
+              <button class="btn-primary-card" onclick="abrirModalEdital('Supervisão Rodoviária MT-242 SINFRA-MT', 'R$ 340.000,00', 'SINFRA-MT', 'Estadual')">
+                ✨ Ver Análise de IA & Proposta
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Federal (UFMT - Campus Cuiabá / Centro-Oeste / Remoto Digital) -->
+        <article class="opp-card" data-esfera="federal" data-area="eletrica" data-regiao="centro-oeste" data-uf="MT" data-remoto="true">
+          <div class="opp-card-header">
+            <div class="badges-row">
+              <span class="badge-sphere federal">Federal (União) • MT</span>
+              <span class="badge-type">PNCP • Dispensa Eletrônica</span>
+              <span class="badge-matching" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;">
+                💻 100% Remoto / Laudos Digitais
+              </span>
+            </div>
+            <div class="opp-value">
+              R$ 112.800,00
+              <span>Valor Teto</span>
+            </div>
+          </div>
+
+          <h3 class="opp-title">Elaboração de Laudo de Inspeção Termográfica, SPDA e Adequação Elétrica de Subestações</h3>
+          <div class="opp-agency">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            UFMT - Universidade Federal de Mato Grosso • Campus Cuiabá
+          </div>
+
+          <div class="ai-summary-box">
+            <strong>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              Raio-X Gerado por IA
+            </strong>
+            Dispensa da Lei 14.133 para serviços de engenharia. Emissão de pareceres e diagramas unifilares digitais via sistema SEI/UFMT. Pagamento via SIAFI em 15 dias.
+          </div>
+
+          <div class="opp-meta">
+            <div class="meta-details">
+              <span class="meta-item">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Encerramento: <strong>05/Nov</strong>
+              </span>
+              <span class="meta-item" style="color:#0369a1; font-weight:700;">
+                📍 Cuiabá/MT (Campus Universitário - Aceita Entrega Remota)
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-secondary" onclick="abrirModalCredito('Subestação UFMT', 'R$ 112.800')">
+                💰 Apoio Mútua (Giro)
+              </button>
+              <button class="btn-primary-card" onclick="abrirModalEdital('Adequação Elétrica Subestações UFMT', 'R$ 112.800,00', 'UFMT - Federal', 'Federal')">
+                ✨ Ver Análise de IA & Proposta
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: SST (Câmara de Várzea Grande - MT / Centro-Oeste / Remoto Digital) -->
+        <article class="opp-card" data-esfera="municipal" data-area="sst" data-regiao="centro-oeste" data-uf="MT" data-remoto="true">
+          <div class="opp-card-header">
+            <div class="badges-row">
+              <span class="badge-sphere municipal">Municipal • MT</span>
+              <span class="badge-type">Dispensa Eletrônica</span>
+              <span class="badge-matching" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;">
+                💻 Relatórios Digitais Remotos
+              </span>
+            </div>
+            <div class="opp-value">
+              R$ 67.200,00
+              <span>Valor Total</span>
+            </div>
+          </div>
+
+          <h3 class="opp-title">Contratação de Engenheiro de Segurança do Trabalho para Elaboração de PGR, PCMSO e Laudos Ergonômicos</h3>
+          <div class="opp-agency">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Câmara Municipal de Várzea Grande - MT • Região Metropolitana de Cuiabá
+          </div>
+
+          <div class="ai-summary-box">
+            <strong>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              Raio-X Gerado por IA
+            </strong>
+            Mapeamento de riscos e entrega de documentação SST 100% digital assinada com certificado e-CREA. Dispensa presencialidade após a visita técnica inicial de 1 dia na sede do Legislativo.
+          </div>
+
+          <div class="opp-meta">
+            <div class="meta-details">
+              <span class="meta-item">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Prazo: <strong>06/Nov</strong>
+              </span>
+              <span class="meta-item" style="color:#0f766e; font-weight:700;">
+                📍 Várzea Grande/MT
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-secondary" onclick="abrirModalConsorcio('Laudo SST Várzea Grande')">
+                👥 Indicar Parceiro SST
+              </button>
+              <button class="btn-primary-card" onclick="abrirModalEdital('Laudo SST Várzea Grande', 'R$ 67.200,00', 'Câmara de Várzea Grande', 'Municipal')">
+                ✨ Ver Análise de IA & Proposta
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Sudeste / SP (Novo Card Regional) -->
+        <article class="opp-card" data-esfera="estadual" data-area="mecanica" data-regiao="sudeste" data-uf="SP" data-remoto="false">
+          <div class="opp-card-header">
+            <div class="badges-row">
+              <span class="badge-sphere estadual">Estadual • SP</span>
+              <span class="badge-type">Pregão Eletrônico (BEC/SP)</span>
+              <span class="badge-matching">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Região Sudeste
+              </span>
+            </div>
+            <div class="opp-value">
+              R$ 145.000,00
+              <span>Valor Estimado</span>
+            </div>
+          </div>
+
+          <h3 class="opp-title">Perícia Técnica e Laudo de Integridade Estrutural em Passarelas Metálicas Rodoviárias</h3>
+          <div class="opp-agency">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path></svg>
+            Secretaria de Meio Ambiente, Infraestrutura e Logística - São Paulo / SP
+          </div>
+
+          <div class="ai-summary-box">
+            <strong>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              Raio-X Gerado por IA
+            </strong>
+            Exige Engenheiro Mecânico ou Civil com acervo em estruturas metálicas. Execução presencial nas rodovias SP-070 e SP-099 com prazo de 60 dias.
+          </div>
+
+          <div class="opp-meta">
+            <div class="meta-details">
+              <span class="meta-item">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Prazo: <strong>12/Nov</strong>
+              </span>
+              <span class="meta-item" style="color:#b45309; font-weight:700;">
+                📍 São Paulo/SP (Sudeste)
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-secondary" onclick="abrirModalCredito('Passarelas SP', 'R$ 145.000')">
+                💰 Apoio Mútua
+              </button>
+              <button class="btn-primary-card" onclick="abrirModalEdital('Laudo Estrutural Passarelas SP', 'R$ 145.000,00', 'Secretaria Infraestrutura SP', 'Estadual')">
+                ✨ Ver Análise de IA & Proposta
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Sul / PR (100% Remoto - Digital BIM) -->
+        <article class="opp-card" data-esfera="federal" data-area="civil" data-regiao="sul" data-uf="PR" data-remoto="true">
+          <div class="opp-card-header">
+            <div class="badges-row">
+              <span class="badge-sphere federal">Federal (União) • PR</span>
+              <span class="badge-type">Dispensa Eletrônica • PNCP</span>
+              <span class="badge-matching" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;">
+                💻 100% Remoto (Nacional)
+              </span>
+            </div>
+            <div class="opp-value">
+              R$ 98.400,00
+              <span>Valor Global</span>
+            </div>
+          </div>
+
+          <h3 class="opp-title">Modelagem BIM e Compatibilização de Projetos de Drenagem e Obras de Arte Especiais</h3>
+          <div class="opp-agency">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            DNIT - Superintendência Regional do Paraná • Ministério dos Transportes
+          </div>
+
+          <div class="ai-summary-box">
+            <strong>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              Raio-X Gerado por IA
+            </strong>
+            <strong>100% Digital e Remoto:</strong> Qualquer engenheiro do Brasil pode disputar e executar de seu escritório sem custo de viagem. Entrega em arquivos IFC/Revit.
+          </div>
+
+          <div class="opp-meta">
+            <div class="meta-details">
+              <span class="meta-item">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Abertura: <strong>10/Nov</strong>
+              </span>
+              <span class="meta-item" style="color:#0369a1; font-weight:700;">
+                💻 Remoto Nacional (DNIT-PR)
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-secondary" style="border-color:#10b981; color:#047857;" onclick="abrirModalCredito('BIM DNIT PR', 'R$ 98.400')">
+                🌱 Financiar PC BIM Mútua
+              </button>
+              <button class="btn-primary-card" onclick="abrirModalEdital('Modelagem BIM Drenagem DNIT-PR', 'R$ 98.400,00', 'DNIT Paraná', 'Federal')">
+                ✨ Ver Análise de IA & Proposta
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+  <!-- Modal: AI Deep Dive & Proposal Generator -->
+  <div class="modal-overlay" id="modalEdital">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge-sphere federal" id="modalEsferaBadge">Federal</span>
+          <h3 id="modalEditalTitulo">Análise Completa com Inteligência Artificial</h3>
+          <p id="modalEditalOrgao" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+        </div>
+        <button class="btn-close" onclick="fecharModais()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="raio-x-grid">
+          <div class="raio-box">
+            <h5>Orçamento Estimado</h5>
+            <p id="modalEditalValor">R$ 84.500,00</p>
+          </div>
+          <div class="raio-box">
+            <h5>Índice de Risco do Pagamento</h5>
+            <p style="color:#16a34a;">Baixo Risco (Nota 9.4/10)</p>
+          </div>
+          <div class="raio-box">
+            <h5>Prazo para Apresentar Proposta</h5>
+            <p style="color:var(--primary);">Restam 4 dias</p>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            Requisitos de Habilitação Técnica Identificados pela IA
+          </h4>
+          <ul class="check-list">
+            <li>
+              <span class="badge-ok">✓ ATENDIDO</span>
+              Certidão de Registro e Quitação junto ao CREA (Pessoa Física ou Jurídica).
+            </li>
+            <li>
+              <span class="badge-ok">✓ ATENDIDO</span>
+              ART de desempenho de atividade compatível em características e complexidade.
+            </li>
+            <li>
+              <span class="badge-ok">✓ ATENDIDO</span>
+              Inexistência de penalidade impeditiva no SICAF / Cadastro Nacional de Empresas Inidôneas.
+            </li>
+          </ul>
+        </div>
+
+        <div class="consorcio-callout">
+          <div>
+            <h5>Precisa de auxílio financeiro para começar a obra?</h5>
+            <p>A Mútua oferece a linha de Auxílio Reembolsável (Capital de Giro e Garantia) com taxa subsidiada.</p>
+          </div>
+          <button class="btn-search" style="padding: 8px 16px; font-size: 0.8rem;" onclick="abrirModalCredito('Projeto Atual', 'R$ 84.500')">
+            Simular Auxílio Mútua
+          </button>
+        </div>
+
+        <div class="modal-section" style="margin-top: 24px;">
+          <h4>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Minuta de Proposta Gerada pela IA (Lei 14.133/21)
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+            A IA preencheu automaticamente a declaração de habilitação, composição de BDI reduzido e plano de execução técnica conforme as regras do certame.
+          </p>
+          <div style="background: #f1f5f9; padding: 14px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; border: 1px solid var(--border);">
+            [PROPOSTA COMERCIAL & DECLARAÇÃO DE HABILITAÇÃO]<br>
+            À Comissão de Contratação - Dispensa Eletrônica nº 2026/042<br>
+            Proponente: Eng. Carlos Silva • CREA-DF 14829/D • Mutualista Mútua nº 9812<br>
+            Objeto: Prestação de serviços de engenharia consultiva em estrita observância à Lei 14.133/21.<br>
+            Valor Global Proposto: R$ 81.200,00 (Economia de 3,9% em relação ao teto orçamentário)...
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="fecharModais()">Fechar</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-search" onclick="alert('Minuta baixada com sucesso em Word/PDF com carimbo Mútua!')">
+            Baixar Proposta Formatada (.docx)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Consórcio Mútua -->
+  <div class="modal-overlay" id="modalConsorcio">
+    <div class="modal-card" style="max-width: 640px;">
+      <div class="modal-header">
+        <div>
+          <h3>Módulo de Consórcio Técnico Mútua</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Conectando mutualistas complementares para disputar contratos maiores</p>
+        </div>
+        <button class="btn-close" onclick="fecharModais()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; margin-bottom: 16px;">
+          Para este certame, você possui 100% dos requisitos de <strong>Engenharia Civil</strong>. Recomendamos uma parceria rápida com um associado de <strong>Engenharia Elétrica / Ambiental</strong> para somatório de acervos.
+        </p>
+
+        <h5 style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted); margin-bottom: 10px;">Mutualistas Disponíveis com Acervo Validado no Crea:</h5>
+        
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+            <div>
+              <strong style="font-size:0.9rem; color:var(--text-main);">Eng. Juliana Ferreira</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Engenharia Elétrica • CREA-DF • 12 ARTs em Subestações</div>
+            </div>
+            <button class="btn-secondary" style="padding:6px 12px; font-size:0.75rem;" onclick="alert('Convite para consórcio enviado via WhatsApp e e-mail institucional!')">Convidar</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+            <div>
+              <strong style="font-size:0.9rem; color:var(--text-main);">Eng. Marcos Aurélio</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Engenharia de Segurança do Trabalho • CREA-GO • Perito em PGR</div>
+            </div>
+            <button class="btn-secondary" style="padding:6px 12px; font-size:0.75rem;" onclick="alert('Convite para consórcio enviado via WhatsApp e e-mail institucional!')">Convidar</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="fecharModais()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Crédito e Equipamentos Mútua (Para Recém-Formados e Descapitalizados) -->
+  <div class="modal-overlay" id="modalCredito">
+    <div class="modal-card" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge-sphere estadual" style="background:#e0f2fe; color:#0369a1; font-size:0.75rem;">Jornada do Profissional Descapitalizado</span>
+          <h3>Apoio Financeiro & Equipamentos Mútua</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Como executar a licitação mesmo sem capital próprio inicial</p>
+        </div>
+        <button class="btn-close" onclick="fecharModais()">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Alerta de Apoio ao Recém-Formado -->
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:12px 16px; margin-bottom:18px; display:flex; gap:12px; align-items:center;">
+          <div style="font-size:1.4rem;">🌱</div>
+          <div style="font-size:0.82rem; color:#166534;">
+            <strong>Você está iniciando no mercado ou descapitalizado?</strong><br>
+            A Mútua possui linhas de fomento com carência estendida para jovens mutualistas e taxas até 5x menores que bancos comerciais.
+          </div>
+        </div>
+
+        <div class="raio-x-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:18px;">
+          <!-- Linha 1: EquipMútua -->
+          <div class="raio-box" style="border-left: 4px solid #00a896;">
+            <h5>1. Linha EquipMútua (Equipamentos & TI)</h5>
+            <p style="font-size:1.15rem; color:#0f766e;">Até R$ 40.000,00</p>
+            <small style="color:var(--text-muted); font-size:0.75rem; display:block; margin-top:4px;">
+              Financiamento de drones, notebooks para modelagem BIM, trenas laser, estações totais e EPIs em até <strong>36x</strong> (0,35% a.m.).
+            </small>
+            <div style="margin-top:10px;">
+              <label style="font-size:0.75rem; font-weight:700; color:var(--text-main);">Selecione o kit necessário:</label>
+              <select style="width:100%; margin-top:4px; padding:6px; font-size:0.8rem; border-radius:6px; border:1px solid var(--border);">
+                <option>Kit Notebook BIM + Softwares de Engenharia (R$ 15.000)</option>
+                <option>Kit Drone Topográfico + Câmera Termográfica (R$ 22.000)</option>
+                <option>Kit Básico de Vistorias e Laudos Periciais (R$ 8.000)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Linha 2: GiroMútua -->
+          <div class="raio-box" style="border-left: 4px solid #004b87;">
+            <h5>2. Linha GiroMútua (Capital Inicial)</h5>
+            <p style="font-size:1.15rem; color:#004b87;">Até R$ 50.000,00</p>
+            <small style="color:var(--text-muted); font-size:0.75rem; display:block; margin-top:4px;">
+              Capital de giro para custear os primeiros 60 dias de obra até a liberação da primeira medição pela Prefeitura ou Estado.
+            </small>
+            <div style="margin-top:10px;">
+              <label style="font-size:0.75rem; font-weight:700; color:var(--text-main);">Garantia da operação:</label>
+              <div style="font-size:0.75rem; background:#f1f5f9; padding:6px; border-radius:6px; color:#334155; margin-top:4px;">
+                ✓ O próprio empenho/contrato da licitação serve como lastro.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="raio-box" style="background:#f8fafc;">
+          <h5 style="color:var(--primary); font-size:0.8rem; margin-bottom:6px;">Simulação do Pacote Completo (Equipamento + Giro):</h5>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Valor Total Simulado:</span>
+              <strong style="font-size:1.1rem; color:var(--text-main); display:block;">R$ 25.000,00</strong>
+            </div>
+            <div>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Parcelas estimadas:</span>
+              <strong style="font-size:1.1rem; color:#16a34a; display:block;">24x de R$ 1.135,00</strong>
+            </div>
+            <div>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Carência:</span>
+              <strong style="font-size:1.1rem; color:var(--primary); display:block;">90 dias</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="fecharModais()">Voltar aos Editais</button>
+        <button class="btn-search" onclick="alert('Solicitação de pré-aprovação de Equipamentos e Giro enviada para a Caixa de Assistência da sua Regional!')">
+          Solicitar Pré-Aprovação Mútua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      © 2026 <strong>Mútua ObrasGov</strong> — Desenvolvido para o Programa <strong>Mútua Inova+ (2ª Etapa Unificada)</strong>.
+    </div>
+    <div style="display:flex; gap:16px;">
+      <span>Integração: Confea • Creas • Mútua • PNCP</span>
+      <span>Lei Federal 14.133/2021</span>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    let filtroEsferaAtual = 'todas';
+    let filtroAreaAtual = 'todas';
+    let filtroGeoAtual = 'brasil';
+    let regiaoDropdownAtual = 'todas';
+    let ufDropdownAtual = 'todas';
+
+    function filtrarEsfera(esfera, btn) {
+      filtroEsferaAtual = esfera;
+      document.querySelectorAll('.sphere-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      aplicarFiltros();
+    }
+
+    function filtrarArea(area, btn) {
+      filtroAreaAtual = area;
+      document.querySelectorAll('.quick-filters .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      aplicarFiltros();
+    }
+
+    function filtrarGeo(geo, btn) {
+      filtroGeoAtual = geo;
+      document.querySelectorAll('#geo-brasil, #geo-regiao, #geo-estado, #geo-remoto').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (geo === 'brasil') {
+        document.getElementById('selectRegiao').value = 'todas';
+        document.getElementById('selectUF').value = 'todas';
+        regiaoDropdownAtual = 'todas';
+        ufDropdownAtual = 'todas';
+      } else if (geo === 'centro-oeste') {
+        document.getElementById('selectRegiao').value = 'centro-oeste';
+        document.getElementById('selectUF').value = 'todas';
+        regiaoDropdownAtual = 'centro-oeste';
+        ufDropdownAtual = 'todas';
+      } else if (geo === 'mt') {
+        document.getElementById('selectRegiao').value = 'centro-oeste';
+        document.getElementById('selectUF').value = 'MT';
+        regiaoDropdownAtual = 'centro-oeste';
+        ufDropdownAtual = 'MT';
+      }
+
+      aplicarFiltros();
+    }
+
+    function selecionarRegiaoDropdown(regiao) {
+      regiaoDropdownAtual = regiao;
+      filtroGeoAtual = 'dropdown';
+      document.querySelectorAll('#geo-brasil, #geo-regiao, #geo-estado, #geo-remoto').forEach(b => b.classList.remove('active'));
+      aplicarFiltros();
+    }
+
+    function selecionarUFDropdown(uf) {
+      ufDropdownAtual = uf;
+      filtroGeoAtual = 'dropdown';
+      document.querySelectorAll('#geo-brasil, #geo-regiao, #geo-estado, #geo-remoto').forEach(b => b.classList.remove('active'));
+      aplicarFiltros();
+    }
+
+    function filtrarCards(origem) {
+      const termo = document.getElementById('aiInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.opp-card');
+      const chkMinhaRegiao = document.getElementById('loc-minha-regiao')?.checked ?? true;
+      const chkOutras = document.getElementById('loc-outras')?.checked ?? true;
+      const chkSomenteRemoto = document.getElementById('loc-somente-remoto')?.checked ?? false;
+      let visiveis = 0;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const cardEsfera = card.getAttribute('data-esfera') || '';
+        const cardArea = card.getAttribute('data-area') || '';
+        const cardRegiao = card.getAttribute('data-regiao') || '';
+        const cardUF = card.getAttribute('data-uf') || '';
+        const cardRemoto = card.getAttribute('data-remoto') === 'true';
+
+        const matchesTerm = !termo || text.includes(termo);
+        const matchesEsfera = filtroEsferaAtual === 'todas' || cardEsfera === filtroEsferaAtual;
+        const matchesArea = filtroAreaAtual === 'todas' || cardArea === filtroAreaAtual;
+
+        // Filtro Geográfico
+        let matchesGeo = true;
+        if (filtroGeoAtual === 'remoto' || chkSomenteRemoto) {
+          matchesGeo = cardRemoto;
+        } else if (filtroGeoAtual === 'centro-oeste') {
+          matchesGeo = cardRegiao === 'centro-oeste';
+        } else if (filtroGeoAtual === 'mt') {
+          matchesGeo = (cardUF === 'MT');
+        } else if (filtroGeoAtual === 'dropdown') {
+          if (regiaoDropdownAtual !== 'todas' && cardRegiao !== regiaoDropdownAtual) {
+            matchesGeo = false;
+          }
+          if (ufDropdownAtual !== 'todas' && cardUF !== ufDropdownAtual) {
+            matchesGeo = false;
+          }
+        }
+
+        // Filtros Sidebar Localização
+        if (matchesGeo) {
+          const isMinhaRegiao = (cardUF === 'MT');
+          if (!chkMinhaRegiao && isMinhaRegiao) matchesGeo = false;
+          if (!chkOutras && !isMinhaRegiao) matchesGeo = false;
+        }
+
+        if (matchesTerm && matchesEsfera && matchesArea && matchesGeo) {
+          card.style.display = 'block';
+          visiveis++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('contagemVisivel').innerText = visiveis;
+    }
+
+    function aplicarFiltros() {
+      filtrarCards();
+    }
+
+    function limparFiltros() {
+      document.getElementById('aiInput').value = '';
+      filtroEsferaAtual = 'todas';
+      filtroAreaAtual = 'todas';
+      filtroGeoAtual = 'brasil';
+      regiaoDropdownAtual = 'todas';
+      ufDropdownAtual = 'todas';
+      
+      document.getElementById('selectRegiao').value = 'todas';
+      document.getElementById('selectUF').value = 'todas';
+      document.querySelectorAll('.sphere-tab').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.querySelectorAll('.quick-filters .chip-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.querySelectorAll('#geo-brasil, #geo-regiao, #geo-estado, #geo-remoto').forEach((b, i) => b.classList.toggle('active', i === 0));
+      
+      if (document.getElementById('loc-minha-regiao')) document.getElementById('loc-minha-regiao').checked = true;
+      if (document.getElementById('loc-outras')) document.getElementById('loc-outras').checked = true;
+      if (document.getElementById('loc-somente-remoto')) document.getElementById('loc-somente-remoto').checked = false;
+
+      aplicarFiltros();
+    }
+
+    function abrirModalEdital(titulo, valor, orgao, esfera) {
+      document.getElementById('modalEditalTitulo').innerText = titulo;
+      document.getElementById('modalEditalValor').innerText = valor;
+      document.getElementById('modalEditalOrgao').innerText = orgao;
+      
+      const badge = document.getElementById('modalEsferaBadge');
+      badge.innerText = esfera;
+      badge.className = 'badge-sphere ' + esfera.toLowerCase();
+
+      document.getElementById('modalEdital').classList.add('active');
+    }
+
+    function abrirModalConsorcio(projeto) {
+      document.getElementById('modalConsorcio').classList.add('active');
+    }
+
+    function abrirModalCredito(projeto, valor) {
+      document.getElementById('modalCredito').classList.add('active');
+    }
+
+    function fecharModais() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+    }
+
+    // Fechar ao clicar fora
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal-overlay')) {
+        fecharModais();
+      }
+    };
+  </script>
+</body>
+</html>

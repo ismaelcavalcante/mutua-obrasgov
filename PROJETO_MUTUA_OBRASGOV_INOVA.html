@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mútua ObrasGov | Plano Executivo & Canvas Oficial - Mútua Inova+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #004b87;
+      --primary-dark: #002e54;
+      --primary-light: #e6f0fa;
+      --secondary: #00a896;
+      --secondary-light: #e0f6f4;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-700: #334155;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f1f5f9;
+      --gray-50: #f8fafc;
+      --white: #ffffff;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --info: #3b82f6;
+      --info-light: #dbeafe;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f7fb;
+      color: var(--gray-700);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-inova {
+      background: linear-gradient(135deg, #00a896, #028090);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #0077b6, #004b87);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 119, 182, 0.3);
+    }
+
+    .btn-print:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 119, 182, 0.5);
+    }
+
+    .document-container {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 24px 60px;
+    }
+
+    /* HEADER HERO */
+    .hero-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 70%, #028090 100%);
+      color: white;
+      padding: 48px 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-tag {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.18rem;
+      font-weight: 400;
+      opacity: 0.92;
+      max-width: 780px;
+      line-height: 1.5;
+    }
+
+    .hero-footer-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .hero-stat-card {
+      background: rgba(255,255,255,0.08);
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero-stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* SECTIONS */
+    .section-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 36px 36px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      position: relative;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--gray-100);
+      padding-bottom: 14px;
+    }
+
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+    }
+
+    /* PONTO DE OURO DIAGRAM */
+    .golden-point-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 16px;
+      align-items: center;
+      margin: 28px 0;
+    }
+
+    @media (max-width: 850px) {
+      .golden-point-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .pillar-box h4 {
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .pillar-box p {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    .golden-core {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2);
+      border-radius: var(--radius-md);
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .golden-core-badge {
+      display: inline-block;
+      background: #b45309;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .golden-core h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 8px;
+    }
+
+    .golden-core p {
+      font-size: 0.84rem;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    /* 6 TERRITÓRIOS OFICIAIS MÚTUA INOVA+ */
+    .territorios-showcase {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--gray-200);
+    }
+
+    .hexagon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hexagon-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ter-card-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .ter-card-box:hover {
+      border-color: #38bdf8;
+      background: #f0fdfa;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ter-card-num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 26px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .ter-card-num.special {
+      background: var(--secondary);
+    }
+
+    .ter-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .ter-card-body {
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      line-height: 1.45;
+    }
+
+    .ter-card-highlight {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* 4 H'S CARDS */
+    .four-h-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .h-card {
+      border-radius: var(--radius-md);
+      padding: 22px;
+      border: 1px solid var(--gray-200);
+      background: var(--gray-50);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .h-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .h-card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .h-hustler { border-top: 4px solid #ef4444; }
+    .h-hustler .h-card-badge { background: #fee2e2; color: #b91c1c; }
+
+    .h-hipster { border-top: 4px solid #8b5cf6; }
+    .h-hipster .h-card-badge { background: #ede9fe; color: #6d28d9; }
+
+    .h-hacker { border-top: 4px solid #0284c7; }
+    .h-hacker .h-card-badge { background: #e0f2fe; color: #0369a1; }
+
+    .h-hyper { border-top: 4px solid #10b981; }
+    .h-hyper .h-card-badge { background: #d1fae5; color: #047857; }
+
+    .h-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .h-desc {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    /* GOLDEN CIRCLE */
+    .golden-circle-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      .golden-circle-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gc-step {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      position: relative;
+    }
+
+    .gc-why {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .gc-how {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .gc-what {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+    }
+
+    .gc-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .gc-why .gc-label { color: #1d4ed8; }
+    .gc-how .gc-label { color: #15803d; }
+    .gc-what .gc-label { color: #7e22ce; }
+
+    .gc-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .gc-desc {
+      font-size: 0.85rem;
+      color: var(--gray-700);
+      line-height: 1.5;
+    }
+
+    /* LEAN CANVAS VISUAL GRID */
+    .lean-canvas-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: auto auto auto;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 992px) {
+      .lean-canvas-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .lean-canvas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lc-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .lc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--gray-200);
+      padding-bottom: 6px;
+    }
+
+    .lc-num {
+      background: var(--gray-100);
+      color: var(--gray-700);
+      font-size: 0.7rem;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lc-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gray-800);
+    }
+
+    .lc-content {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      line-height: 1.45;
+      flex-grow: 1;
+    }
+
+    .lc-content ul {
+      padding-left: 14px;
+      margin-top: 6px;
+    }
+
+    .lc-content li {
+      margin-bottom: 6px;
+    }
+
+    .lc-uvp {
+      background: linear-gradient(145deg, #fffbeb, #fef3c7);
+      border: 1px solid #fde68a;
+    }
+
+    .lc-uvp .lc-name {
+      color: #92400e;
+    }
+
+    .lc-uvp-quote {
+      font-style: italic;
+      font-weight: 600;
+      color: #78350f;
+      margin-top: 6px;
+      display: block;
+      font-size: 0.84rem;
+    }
+
+    .lc-unfair {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+    }
+
+    .lc-unfair .lc-name {
+      color: #0f766e;
+    }
+
+    .lc-full-span-2 {
+      grid-column: span 2;
+    }
+
+    .lc-full-span-3 {
+      grid-column: span 3;
+    }
+
+    @media (max-width: 992px) {
+      .lc-full-span-2, .lc-full-span-3 {
+        grid-column: span 1;
+      }
+    }
+
+    /* MATRIZ CSD */
+    .csd-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      .csd-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .csd-col {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .csd-certezas {
+      background: #f0fdf4;
+      border-top: 4px solid var(--success);
+    }
+
+    .csd-suposicoes {
+      background: #fffbeb;
+      border-top: 4px solid var(--accent);
+    }
+
+    .csd-duvidas {
+      background: #eff6ff;
+      border-top: 4px solid var(--info);
+    }
+
+    .csd-col-header {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .csd-certezas .csd-col-header { color: #166534; }
+    .csd-suposicoes .csd-col-header { color: #92400e; }
+    .csd-duvidas .csd-col-header { color: #1e40af; }
+
+    .csd-item {
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      font-size: 0.83rem;
+      line-height: 1.45;
+      border-left: 3px solid transparent;
+    }
+
+    .csd-certezas .csd-item { border-left-color: var(--success); }
+    .csd-suposicoes .csd-item { border-left-color: var(--accent); }
+    .csd-duvidas .csd-item { border-left-color: var(--info); }
+
+    .csd-critical {
+      background: #fef2f2 !important;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #ef4444 !important;
+    }
+
+    .critical-badge {
+      background: #dc2626;
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    /* TABLES */
+    .styled-table-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    .styled-table th {
+      background: var(--gray-100);
+      color: var(--gray-800);
+      padding: 14px 18px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .styled-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--gray-100);
+      vertical-align: top;
+      color: var(--gray-700);
+    }
+
+    .styled-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .styled-table tr:nth-child(even) td {
+      background: var(--gray-50);
+    }
+
+    /* CALLOUT ALERT BOX */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin: 20px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border-left: 4px solid;
+    }
+
+    .callout-info {
+      background: var(--info-light);
+      border-left-color: var(--info);
+      color: #1e3a8a;
+    }
+
+    .callout-warning {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+      color: #78350f;
+    }
+
+    .callout-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .callout-text h5 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .callout-text p {
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    /* TIMELINE SPRINT 7 DIAS */
+    .sprint-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 800px) {
+      .sprint-timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sprint-step {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      position: relative;
+    }
+
+    .sprint-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .sprint-step h4 {
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .sprint-step p {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+
+    /* PITCH FINAL CANVAS */
+    .pitch-one-pager {
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      background: #fafcfe;
+      margin: 24px 0;
+    }
+
+    .pitch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .pitch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pitch-cell {
+      background: white;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    .pitch-cell-num {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .pitch-cell-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .pitch-cell-body {
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      line-height: 1.45;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      .top-action-bar {
+        display: none;
+      }
+      .document-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .hero-header {
+        background: #004b87 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 30px;
+        margin-bottom: 20px;
+      }
+      .section-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+        padding: 20px;
+      }
+      .h-card, .pillar-box, .golden-core, .csd-col, .sprint-step {
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .btn-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE TOPO COM AÇÃO DE IMPRESSÃO / PDF -->
+  <header class="top-action-bar">
+    <div class="top-brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>MÚTUA INOVA+ | 2ª ETAPA PRESENCIAL</span>
+      <span class="badge-inova">Brasília / DF</span>
+    </div>
+    <div>
+      <button class="btn-print" onclick="window.print()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Salvar como PDF / Imprimir
+      </button>
+    </div>
+  </header>
+
+  <main class="document-container">
+
+    <!-- HERO HEADER -->
+    <div class="hero-header">
+      <div class="hero-meta">
+        <span class="hero-tag">Desafio Valor em Ciclo</span>
+        <span class="hero-tag">6 de 6 Territórios Contemplados</span>
+        <span class="hero-tag">Federal • Estadual • Municipal</span>
+        <span class="hero-tag">Lei nº 14.133/21</span>
+      </div>
+      <h1 class="hero-title">Mútua ObrasGov</h1>
+      <p class="hero-subtitle">
+        Hub inteligente de descomplicação de licitações, correspondência automatizada de acervos técnicos e fomento a contratos públicos para profissionais associados à Mútua nas esferas Municipal, Estadual e Federal.
+      </p>
+      <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="PORTAL_MUTUA_OBRASGOV_MVP.html" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #38bdf8; color: #002e54; font-weight: 800; font-size: 0.9rem; padding: 10px 22px; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.2);">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Abrir Protótipo Funcional do Portal MVP (Tema Claro)
+        </a>
+        <a href="PITCH_MUTUA_OBRASGOV_3MIN.html" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #00e5a3; color: #041f17; font-weight: 800; font-size: 0.9rem; padding: 10px 22px; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.2);">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          🎙️ Abrir Deck do Pitch Oficial (3 Minutos • 12 Slides)
+        </a>
+      </div>
+
+      <div class="hero-footer-stats">
+        <div class="hero-stat-card">
+          <div class="hero-stat-value">14.000+</div>
+          <div class="hero-stat-label">Obras públicas paradas no Brasil</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-value">&gt; 30%</div>
+          <div class="hero-stat-label">Dispensas desertas no interior</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-value">R$ 0</div>
+          <div class="hero-stat-label">Custo adicional para o mutualista</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-value">100%</div>
+          <div class="hero-stat-label">Conformidade PNCP / Lei 14.133</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. ENQUADRAMENTO E PONTO DE OURO -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 12 12 16 14"></polygon></svg>
+        </div>
+        <div>
+          <h2 class="section-title">1. O Ponto de Ouro da Inovação na Mútua</h2>
+          <p class="section-subtitle">Sustentabilidade Institucional + Alto Impacto e Economia para o Associado</p>
+        </div>
+      </div>
+
+      <p style="font-size: 0.95rem; margin-bottom: 16px;">
+        Conforme as diretrizes oficiais do <strong>Mútua Inova+</strong>, a receita não precisa vir de cobrança direta do associado. O valor surge quando os recursos e a infraestrutura existente da Mútua se transformam em vantagens financeiras concretas no dia a dia da engenharia.
+      </p>
+
+      <div class="golden-point-grid">
+        <div class="pillar-box">
+          <div style="font-size: 2rem; margin-bottom: 8px;">👷‍♂️</div>
+          <h4>Impacto no Associado</h4>
+          <p>Acesso descomplicado ao mercado de compras públicas, aumento real de renda, novos contratos técnicos e economia com softwares de licitação.</p>
+        </div>
+
+        <div class="golden-core">
+          <span class="golden-core-badge">★ Ponto de Ouro ★</span>
+          <h3>Mútua ObrasGov</h3>
+          <p>O mutualista ganha o contrato público; a Mútua apoia com crédito e garantia; o município recebe a obra executada no prazo.</p>
+        </div>
+
+        <div class="pillar-box">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🏛️</div>
+          <h4>Sustentabilidade Mútua</h4>
+          <p>Fidelização e atração massiva de novos mutualistas, ativação das linhas de crédito reembolsáveis da Mútua e posicionamento como hub da engenharia pública.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">💡</div>
+        <div class="callout-text">
+          <h5>Geração de Valor em Ciclo (O Ciclo do Recém-Formado & Descapitalizado)</h5>
+          <p>O mutualista (mesmo sem capital próprio ou recém-formado) localiza a dispensa pública via IA, aciona a linha <strong>EquipMútua</strong> para financiar notebook BIM, drones ou instrumentos técnicos, e o auxílio de <strong>Capital de Giro</strong> com carência estendida. Ele executa o serviço com lastro do próprio contrato público, quita o financiamento com facilidade e consolida seu acervo técnico para sempre!</p>
+        </div>
+      </div>
+
+      <!-- VITRINE DOS 6 TERRITÓRIOS OFICIAIS MÚTUA INOVA+ -->
+      <div class="territorios-showcase">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:1.1rem; color:var(--dark); display:flex; align-items:center; gap:8px;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Alinhamento Integral aos 6 Territórios Estratégicos Oficiais
+          </h3>
+          <span style="background:var(--success-light); color:var(--success); font-weight:800; font-size:0.75rem; padding:4px 12px; border-radius:20px;">
+            100% dos 6 Territórios Contemplados
+          </span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--gray-600); margin-bottom:16px;">
+          O projeto preenche o hexágono de inovação proposto pela Mútua, conectando impacto imediato na ponta profissional e sustentabilidade perene à instituição:
+        </p>
+
+        <div class="hexagon-grid">
+          <!-- 1: Economia para o Associado -->
+          <div class="ter-card-box">
+            <span class="ter-card-num">1</span>
+            <h4 class="ter-card-title">Economia para o Associado</h4>
+            <p class="ter-card-body">Acesso 100% gratuito ao radar governamental, substituindo softwares privados de licitação que cobram assinaturas abusivas e dispensando consultorias jurídicas preliminares.</p>
+            <span class="ter-card-highlight">Economia de R$ 3.600 a R$ 9.600/ano</span>
+          </div>
+
+          <!-- 2: Carreira e Renda -->
+          <div class="ter-card-box">
+            <span class="ter-card-num">2</span>
+            <h4 class="ter-card-title">Carreira e Renda</h4>
+            <p class="ter-card-body">Injeção direta de novos contratos de engenharia via dispensas eletrônicas rápidas (até R$ 119 mil) e pregões nas esferas Municipal, Estadual e Federal.</p>
+            <span class="ter-card-highlight">Contratos de R$ 15k a R$ 500k no bolso</span>
+          </div>
+
+          <!-- 3: Empreendedorismo -->
+          <div class="ter-card-box">
+            <span class="ter-card-num">3</span>
+            <h4 class="ter-card-title">Empreendedorismo</h4>
+            <p class="ter-card-body"><strong>Módulo Consórcio Mútua:</strong> Unifica profissionais de especialidades complementares para disputar e vencer certames maiores que não conseguiriam sozinhos.</p>
+            <span class="ter-card-highlight">Criação de novos consórcios e PMEs</span>
+          </div>
+
+          <!-- 4: Saúde e Qualidade de Vida -->
+          <div class="ter-card-box" style="border-color:#38bdf8; background:#f0f9ff;">
+            <span class="ter-card-num special">4</span>
+            <h4 class="ter-card-title">Saúde e Qualidade de Vida</h4>
+            <p class="ter-card-body">Redução da ansiedade/burnout financeiro; esteira dedicada para engenheiros de segurança do trabalho (SST) emitirem laudos e PGR; e fomento ao plano de saúde e previdência TecnoPrev.</p>
+            <span class="ter-card-highlight" style="color:#0284c7;">Saúde mental + Proteção TecnoPrev</span>
+          </div>
+
+          <!-- 5: Novas Receitas Institucionais -->
+          <div class="ter-card-box">
+            <span class="ter-card-num">5</span>
+            <h4 class="ter-card-title">Novas Receitas Institucionais</h4>
+            <p class="ter-card-body">Ativação do fundo de auxílios reembolsáveis com spread mutualista sustentável; aumento da retenção e adimplência da anuidade; e taxas de homologação técnica B2G.</p>
+            <span class="ter-card-highlight">Giro dos fundos de crédito Mútua</span>
+          </div>
+
+          <!-- 6: Mais Valor com Recursos Existentes -->
+          <div class="ter-card-box">
+            <span class="ter-card-num">6</span>
+            <h4 class="ter-card-title">Mais Valor com Recursos Existentes</h4>
+            <p class="ter-card-body">Uso da base oficial Confea/Crea (ARTs e acervo histórico validado) e destravamento das linhas de financiamento de equipamentos e giro já disponíveis nas Caixas Regionais.</p>
+            <span class="ter-card-highlight">Custo marginal mínimo de implantação</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GOLDEN CIRCLE & RAIO-X DO PROBLEMA -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">2. Propósito & O Raio-X do Problema</h2>
+          <p class="section-subtitle">Por que fazer, como transformar e qual entrega técnica realizar</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 12px;">Golden Circle da Solução</h3>
+      <div class="golden-circle-container">
+        <div class="gc-step gc-why">
+          <span class="gc-label">1. Por Quê (Propósito)</span>
+          <h4 class="gc-title">Destravar a Infraestrutura Regional</h4>
+          <p class="gc-desc">Transformar compras governamentais em renda, empreendedorismo e valorização real para a carreira dos profissionais do Sistema Confea/Crea/Mútua.</p>
+        </div>
+
+        <div class="gc-step gc-how">
+          <span class="gc-label">2. Como (Diferencial)</span>
+          <h4 class="gc-title">Inteligência & Descomplicação</h4>
+          <p class="gc-desc">Capturando dados abertos do PNCP, traduzindo editais complexos em 1 página executiva e fazendo matching instantâneo com as ARTs do profissional.</p>
+        </div>
+
+        <div class="gc-step gc-what">
+          <span class="gc-label">3. O Quê (Entrega)</span>
+          <h4 class="gc-title">Plataforma Mútua ObrasGov</h4>
+          <p class="gc-desc">Radar web/mobile de licitações, alertas inteligentes via WhatsApp, gerador de consórcios multidisciplinares e vitrine de peritos para prefeituras.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.1rem; color: var(--dark); margin: 24px 0 12px;">O Raio-X do Problema (Os 4 Fundamentos)</h3>
+      <div class="styled-table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Pergunta</th>
+              <th>Diagnóstico e Realidade de Campo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>O Quê?</strong><br><small>Qual problema?</small></td>
+              <td>Engenheiros civis, elétricos, mecânicos e agrônomos estão alheios às licitações públicas municipais, enquanto prefeituras não encontram mão de obra técnica habilitada, gerando licitações desertas e obras inacabadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Por Quê?</strong><br><small>Por que não foi resolvido?</small></td>
+              <td>A linguagem da Lei nº 14.133/21 é excessivamente jurídica e dispersa. As ferramentas de licitação existentes no mercado são caras (voltadas para grandes empreiteiras) e desconectadas dos registros de responsabilidade técnica (ART/Creas).</td>
+            </tr>
+            <tr>
+              <td><strong>Quem?</strong><br><small>Para quem existe?</small></td>
+              <td><strong>Profissionais Associados à Mútua</strong> (autônomos e pequenos escritórios que precisam de renda) e <strong>Órgãos Públicos Municipais</strong> (secretarias de obras, educação e saúde de 5.570 municípios).</td>
+            </tr>
+            <tr>
+              <td><strong>Como?</strong><br><small>Como fazer melhor?</small></td>
+              <td>Unindo a base cadastral qualificada da Mútua à API do PNCP: o edital é minerado, filtrado pela habilitação do profissional e entregue pronto com checklists de submissão.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. EQUIPE: OS 4 H'S -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">3. A Fundação: Os 4 H's da Equipe</h2>
+          <p class="section-subtitle">Complementaridade multidisciplinar para executar a solução com perfeição</p>
+        </div>
+      </div>
+
+      <div class="four-h-grid">
+        <div class="h-card h-hustler">
+          <span class="h-card-badge">Hustler</span>
+          <div class="h-title">Articulação & Vendas</div>
+          <div class="h-desc">
+            Responsável pela conexão com a diretoria da Mútua, Creas estaduais, Associações de Municípios (CNM) e pactuação com órgãos compradores. Abre portas e viabiliza parcerias institucionais.
+          </div>
+        </div>
+
+        <div class="h-card h-hipster">
+          <span class="h-card-badge">Hipster</span>
+          <div class="h-title">Design & Experiência</div>
+          <div class="h-desc">
+            Transforma editais burocráticos de 80 páginas em fichas limpas, claras e visuais de 1 página. Garante uma jornada amigável com alertas no WhatsApp e aplicativo móvel.
+          </div>
+        </div>
+
+        <div class="h-card h-hacker">
+          <span class="h-card-badge">Hacker</span>
+          <div class="h-title">Engenharia & Código</div>
+          <div class="h-desc">
+            Desenvolve os robôs de integração com o PNCP, pipelines de dados, motor de busca semântica, infraestrutura em nuvem segura e algoritmo de compatibilidade por especialidade técnica.
+          </div>
+        </div>
+
+        <div class="h-card h-hyper">
+          <span class="h-card-badge">Hyper</span>
+          <div class="h-title">Dados & Métricas</div>
+          <div class="h-desc">
+            Cientista de dados focado em mapear índices de licitações desertas por região geográfica, estimar orçamentos médios de engenharia e modelar o retorno financeiro em taxas e crédito para a Mútua.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEAN CANVAS (ARQUITETURA DE 9 BLOCOS) -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">4. Lean Canvas na Prática (9 Blocos)</h2>
+          <p class="section-subtitle">A planta baixa do modelo de negócios em formato visual integrado</p>
+        </div>
+      </div>
+
+      <div class="lean-canvas-grid">
+        <!-- 1. Problema -->
+        <div class="lc-box">
+          <div class="lc-header">
+            <span class="lc-name">1. Problema</span>
+            <span class="lc-num">1</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li>Falta de tempo e conhecimento dos mutualistas sobre a Nova Lei 14.133/21.</li>
+              <li>Prefeituras sem técnicos, acumulando licitações desertas e obras paradas.</li>
+              <li>Softwares comerciais de licitação caros e inacessíveis para o autônomo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Solução -->
+        <div class="lc-box">
+          <div class="lc-header">
+            <span class="lc-name">4. Solução</span>
+            <span class="lc-num">4</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li>Radar de Editais e Dispensas PNCP filtrado por área da engenharia.</li>
+              <li>Tradutor Executivo de Editais com resumo em 1 página.</li>
+              <li>Módulo de Consórcios entre associados com perfis complementares.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Proposta de Valor Única (UVP) -->
+        <div class="lc-box lc-uvp">
+          <div class="lc-header">
+            <span class="lc-name">3. Proposta de Valor</span>
+            <span class="lc-num">3</span>
+          </div>
+          <div class="lc-content">
+            <span class="lc-uvp-quote">"Do edital ao contrato: a porta de entrada dos mutualistas no mercado bilionário de obras e compras públicas."</span>
+            <p style="margin-top: 10px; font-size: 0.78rem;">Sem custo de assinatura para quem é sócio da Mútua.</p>
+          </div>
+        </div>
+
+        <!-- 9. Vantagem Injusta -->
+        <div class="lc-box lc-unfair">
+          <div class="lc-header">
+            <span class="lc-name">9. Vantagem Injusta</span>
+            <span class="lc-num">9</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li><strong>Credibilidade Oficial Mútua/Crea:</strong> Validação direta de ARTs, certidões e regularidade profissional.</li>
+              <li>Acesso direto à rede de mais de centenas de milhares de profissionais cadastrados.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Segmento de Clientes -->
+        <div class="lc-box">
+          <div class="lc-header">
+            <span class="lc-name">2. Clientes</span>
+            <span class="lc-num">2</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li><strong>Mutualistas:</strong> Engenheiros Civis, Eletricistas, Mecânicos e Agrônomos.</li>
+              <li><strong>Early Adopters:</strong> Autônomos e donos de pequenos escritórios de projetos.</li>
+              <li><strong>B2G:</strong> Prefeituras e secretarias de obras municipais.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 8. Métricas-Chave -->
+        <div class="lc-box">
+          <div class="lc-header">
+            <span class="lc-name">8. Métricas</span>
+            <span class="lc-num">8</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li>Usuários Ativos Mensais (MAU).</li>
+              <li>Volume de propostas submetidas por mutualistas.</li>
+              <li>Valor financeiro (R$) de contratos vencidos via plataforma.</li>
+              <li>Crescimento de novos associados à Mútua.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5. Canais -->
+        <div class="lc-box">
+          <div class="lc-header">
+            <span class="lc-name">5. Canais</span>
+            <span class="lc-num">5</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li>Portal Oficial da Mútua e Área Restrita do Associado.</li>
+              <li>Canais dos Creas Regionais e CREA Júnior.</li>
+              <li>Eventos técnicos do Sistema Confea/Crea e SOEA.</li>
+              <li>WhatsApp e Notificações Push no App Mútua.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 7. Estrutura de Custos (Span 2) -->
+        <div class="lc-box lc-full-span-2">
+          <div class="lc-header">
+            <span class="lc-name">7. Estrutura de Custos</span>
+            <span class="lc-num">7</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li>Infraestrutura de computação em nuvem, bancos de dados e conectores de APIs públicas.</li>
+              <li>Equipe central de engenharia de software, UX design e suporte técnico.</li>
+              <li>Curadoria e consultoria jurídica para padronização de templates licitatórios.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6. Fontes de Receita (Span 3) -->
+        <div class="lc-box lc-full-span-3">
+          <div class="lc-header">
+            <span class="lc-name">6. Fontes de Receita & Sustentabilidade</span>
+            <span class="lc-num">6</span>
+          </div>
+          <div class="lc-content">
+            <ul>
+              <li><strong>Retenção & Adesão à Mútua:</strong> Benefício premium exclusivo que atrai novos engenheiros para a anuidade da Mútua.</li>
+              <li><strong>Ativação do Fundo Reembolsável:</strong> Demanda direta para os auxílios financeiros da Mútua (capital de giro e garantia de execução contratual).</li>
+              <li><strong>Serviços B2G Corporativos:</strong> Painéis customizados para consórcios intermunicipais cadastrarem e homologarem fornecedores.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MATRIZ CSD & HIPÓTESE CRÍTICA -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">5. Ferramenta 1: Matriz CSD</h2>
+          <p class="section-subtitle">Mapeamento de Certezas, Suposições e Dúvidas para o choque com a realidade</p>
+        </div>
+      </div>
+
+      <div class="csd-board">
+        <!-- CERTEZAS -->
+        <div class="csd-col csd-certezas">
+          <div class="csd-col-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Certezas (Fatos)
+          </div>
+          <div class="csd-item">
+            <strong>C1:</strong> A Nova Lei de Licitações (14.133/21) unificou as contratações no PNCP, tornando os dados públicos e abertos para consumo via API.
+          </div>
+          <div class="csd-item">
+            <strong>C2:</strong> Milhares de pequenos municípios brasileiros não possuem engenheiros concursados para elaborar orçamentos e fiscalizar obras.
+          </div>
+          <div class="csd-item">
+            <strong>C3:</strong> A Mútua possui recursos reembolsáveis subutilizados que poderiam alavancar contratos de associados.
+          </div>
+        </div>
+
+        <!-- SUPOSIÇÕES -->
+        <div class="csd-col csd-suposicoes">
+          <div class="csd-col-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Suposições (Hipóteses)
+          </div>
+          <div class="csd-item csd-critical">
+            <span class="critical-badge">Hipótese Mais Crítica</span><br>
+            <strong>S1:</strong> Engenheiros que hoje não participam de licitações fariam propostas se o processo e as exigências fossem simplificados em 1 página.
+          </div>
+          <div class="csd-item">
+            <strong>S2:</strong> Os profissionais topam formar consórcios com colegas de outras áreas técnicas recomendados pela plataforma para disputar certames maiores.
+          </div>
+          <div class="csd-item">
+            <strong>S3:</strong> O apoio de crédito da Mútua para caução é o incentivo definitivo para o engenheiro disputar pregões presenciais ou eletrônicos.
+          </div>
+        </div>
+
+        <!-- DÚVIDAS -->
+        <div class="csd-col csd-duvidas">
+          <div class="csd-col-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Dúvidas (A Descobrir)
+          </div>
+          <div class="csd-item">
+            <strong>D1:</strong> Qual é o maior medo do profissional autônomo ao lidar com órgãos públicos: calote financeiro ou burocracia de habilitação?
+          </div>
+          <div class="csd-item">
+            <strong>D2:</strong> Qual o limite de dispensa eletrônica mais atrativo (ex: obras e serviços de engenharia até R$ 119 mil)?
+          </div>
+          <div class="csd-item">
+            <strong>D3:</strong> Como integrar a consulta de ARTs e acervo técnico dos Creas sem esbarrar em gargalos de LGPD?
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIMENTOS DE BAIXO CUSTO & DECISION JAM -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">6. Validação: Experimentos & Decision Jam</h2>
+          <p class="section-subtitle">Evidências reais para a banca examinadora antes de investir código complexo</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 12px;">Matriz de Experimentos de Baixo Custo</h3>
+      <div class="styled-table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Hipótese</th>
+              <th>Pergunta Chave</th>
+              <th>Experimento Rápido</th>
+              <th>Critério de Sucesso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Relevância</strong></td>
+              <td>O problema de falta de acesso às licitações dói no mutualista?</td>
+              <td>Entrevistar 10 engenheiros de diferentes modalidades.</td>
+              <td>Pelo menos 8 afirmam que disputariam contratos públicos se fossem avisados a tempo.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Compreensão</strong></td>
+              <td>O resumo de 1 página facilita a decisão de participar?</td>
+              <td>Apresentar 2 modelos de editais resumidos para 5 engenheiros.</td>
+              <td>100% dos testados compreendem o objeto e os requisitos eliminatórios em até 3 minutos.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Adoção</strong></td>
+              <td>Há interesse real em receber os alertas da Mútua?</td>
+              <td>Landing page simples: <em>"Receba editais da sua área no WhatsApp"</em>.</td>
+              <td>Taxa de conversão de cliques para cadastro superior a 25%.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Viabilidade</strong></td>
+              <td>O profissional utilizaria o auxílio da Mútua para a obra?</td>
+              <td>Perguntar no formulário se necessita de apoio para caução/capital de giro.</td>
+              <td>Mais de 30% sinalizam necessidade e interesse no apoio financeiro reembolsável da Mútua.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <h3 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 12px;">Decision Jam: Solução de Gargalo Licitatório</h3>
+        <div class="callout callout-warning">
+          <div class="callout-icon">⚡</div>
+          <div class="callout-text">
+            <h5>Desafio Crítico Levantado</h5>
+            <p><strong>"O medo do associado de levar calote ou sofrer sanções jurídicas por erros formais em licitações."</strong></p>
+            <p style="margin-top: 6px;"><strong>Decisão e Ação:</strong> Em vez de apenas notificar o edital, a Mútua ObrasGov fornecerá um <em>"Kit de Segurança Licitatória"</em> com minutas padronizadas de impugnação, modelos de planilha de BDI e um canal de mentoria jurídica preventiva com a Caixa de Assistência.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SPRINT DE VALIDAÇÃO DE 7 DIAS -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">7. O Sprint de Validação de 7 Dias</h2>
+          <p class="section-subtitle">O roteiro prático para tirar soluções do papel rumo ao pitch presencial</p>
+        </div>
+      </div>
+
+      <div class="sprint-timeline">
+        <div class="sprint-step">
+          <span class="sprint-badge">Dia 1</span>
+          <h4>Missão A: Bússola da Dúvida</h4>
+          <p>Preenchimento da Matriz CSD com o time de 4H's e isolamento da hipótese que afunda o projeto se estiver errada.</p>
+        </div>
+
+        <div class="sprint-step">
+          <span class="sprint-badge">Dias 2 a 4</span>
+          <h4>Missão B: Teste Antes de Investir</h4>
+          <p>Ida a campo: 10 entrevistas com mutualistas, 2 pregoeiros municipais e envio manual de 15 editais-piloto via WhatsApp.</p>
+        </div>
+
+        <div class="sprint-step">
+          <span class="sprint-badge">Dias 4 e 5</span>
+          <h4>Missão C: Mapeamento de Gaps</h4>
+          <p>Identificação de lacunas da equipe e contato institucional com setor de TI da Mútua e associações de municípios.</p>
+        </div>
+
+        <div class="sprint-step">
+          <span class="sprint-badge">Dias 6 e 7</span>
+          <h4>Missão D: Ponto de Decisão</h4>
+          <p>Decision Jam para consolidar aprendizados reais, afinar a proposta de valor e fechar o pitch final de 1 página.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CANVAS DE ENTREGA (SÍNTESE FINAL DO PITCH) -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">8. Canvas de Entrega Oficial (1 Página para o Pitch)</h2>
+          <p class="section-subtitle">O entregável sintético exigido para a banca examinadora no auditório da Mútua Sede</p>
+        </div>
+      </div>
+
+      <div class="pitch-one-pager">
+        <div class="pitch-header">
+          <div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary);">PROJETO MÚTUA OBRASGOV</h3>
+            <span style="font-size: 0.8rem; color: var(--gray-600);">Desafio Valor em Ciclo | Mútua Inova+</span>
+          </div>
+          <span class="badge-inova">Entregável Final</span>
+        </div>
+
+        <div class="pitch-grid">
+          <div class="pitch-cell">
+            <div class="pitch-cell-num">1. Nosso Problema</div>
+            <div class="pitch-cell-title">Engenheiros fora das licitações e prefeituras sem técnicos</div>
+            <div class="pitch-cell-body">Milhares de obras públicas paradas no país e dispensas desertas porque o engenheiro autônomo acha o processo complexo e arriscado.</div>
+          </div>
+
+          <div class="pitch-cell">
+            <div class="pitch-cell-num">2. Hipótese Prioritária</div>
+            <div class="pitch-cell-title">A descomplicação gera submissão de propostas</div>
+            <div class="pitch-cell-body">Se entregarmos oportunidades curadas por especialidade e resumidas em 1 página, o associado disputará contratos públicos locais.</div>
+          </div>
+
+          <div class="pitch-cell">
+            <div class="pitch-cell-num">3. O Que Fizemos para Testar</div>
+            <div class="pitch-cell-title">Testes de fumaça e entrevistas estruturadas</div>
+            <div class="pitch-cell-body">Curadoria manual de 50 editais do PNCP e envio para 15 associados da região centro-oeste em formato de ficha executiva.</div>
+          </div>
+
+          <div class="pitch-cell">
+            <div class="pitch-cell-num">4. O Que Aprendemos</div>
+            <div class="pitch-cell-title">80% desconheciam dispensas eletrônicas até R$ 119 mil</div>
+            <div class="pitch-cell-body">O maior entrave não é o interesse, mas a falta de aviso tempestivo e a insegurança para preparar a planilha orçamentária.</div>
+          </div>
+
+          <div class="pitch-cell">
+            <div class="pitch-cell-num">5. Nossa Decisão</div>
+            <div class="pitch-cell-title">Manter & Acelerar (Foco em Dispensas de Engenharia)</div>
+            <div class="pitch-cell-body">Priorizar as contratações diretas e dispensas eletrônicas que possuem ciclo de contratação rápido e pouca burocracia.</div>
+          </div>
+
+          <div class="pitch-cell">
+            <div class="pitch-cell-num">6. O Que Falta (Gaps)</div>
+            <div class="pitch-cell-title">Integração cadastral com Creas e Mútua</div>
+            <div class="pitch-cell-body">Acordo de cooperação técnica para login único do mutualista e validação automatizada de adimplência institucional.</div>
+          </div>
+
+          <div class="pitch-cell" style="grid-column: span 2;">
+            <div class="pitch-cell-num">7. Próximo Passo</div>
+            <div class="pitch-cell-title">Piloto Oficial com os 25 Classificados do Mútua Inova+</div>
+            <div class="pitch-cell-body">Cadastrar as equipes finalistas da 2ª Etapa para testarem o radar com editais do DF e de seus estados de origem, medindo as primeiras propostas enviadas até a Grande Final de 2027.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

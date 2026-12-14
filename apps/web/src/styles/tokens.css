@@ -1,0 +1,41 @@
+:root {
+  /* Marca & Ação */
+  --color-primary: #004b87;
+  --color-primary-hover: #003663;
+  --color-primary-light: #e8f1f8;
+
+  --color-teal: #00a896;
+  --color-teal-dark: #028071;
+  --color-teal-light: #e6f7f5;
+
+  --color-accent: #f59e0b;
+  --color-accent-light: #fef3c7;
+
+  /* Superfícies & Neutros */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --border-default: #e2e8f0;
+  --border-focus: #004b87;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  /* Semântica Federativa */
+  --badge-fed-fg: #1e3a8a;
+  --badge-fed-bg: #dbeafe;
+  --badge-est-fg: #065f46;
+  --badge-est-bg: #d1fae5;
+  --badge-mun-fg: #92400e;
+  --badge-mun-bg: #fef3c7;
+
+  /* Elevação & Raios */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}

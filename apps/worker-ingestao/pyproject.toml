@@ -1,0 +1,22 @@
+[project]
+name = "mutua-worker-ingestao"
+version = "0.1.0"
+description = "Worker de ingestão PNCP, parsing de editais e matching de ARTs do Mútua ObrasGov"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28.1",
+  "pydantic>=2.11.0",
+  "pydantic-settings>=2.9.0",
+  "pypdf>=5.5.0",
+  "supabase>=2.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.11.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

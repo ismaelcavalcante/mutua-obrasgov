@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Filter, Laptop, Search, ShieldCheck } from "lucide-react";
+import { Filter, Laptop, RotateCcw, Search } from "lucide-react";
 import { ConsorcioModal } from "@/components/consorcio/ConsorcioModal";
 import { CreditoModal } from "@/components/credito/CreditoModal";
 import { EditalCard } from "@/components/editais/EditalCard";
+import { RadarAnalytics } from "@/components/editais/RadarAnalytics";
 import { RaioXModal } from "@/components/editais/RaioXModal";
+import { ESTADOS_BRASIL } from "@/lib/confea/catalog";
 import { filterEditais } from "@/lib/editais/demo-data";
 import type { EditalItem, Esfera, RegimeJuridico } from "@/lib/editais/types";
 
@@ -38,13 +40,25 @@ export function RadarWorkspace({ initialEditais, dataSource }: RadarWorkspacePro
     [initialEditais, busca, esfera, regime, uf, apenasRemoto]
   );
 
-  const totalVolume = useMemo(
-    () => filteredEditais.reduce((acc, item) => acc + (item.valorEstimado ?? 0), 0),
-    [filteredEditais]
-  );
+  const hasActiveFilters = Boolean(busca || esfera || regime || uf || apenasRemoto);
+
+  function resetFilters() {
+    setBusca("");
+    setEsfera("");
+    setRegime("");
+    setUf("");
+    setApenasRemoto(false);
+  }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
+    <div className="space-y-6">
+      <RadarAnalytics
+        editais={filteredEditais}
+        activeEsfera={esfera}
+        onSelectEsfera={(value) => setEsfera(value)}
+      />
+
+      <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
       <aside className="flex h-fit flex-col gap-5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)]">
         <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-3">
           <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-primary)]">
@@ -108,17 +122,21 @@ export function RadarWorkspace({ initialEditais, dataSource }: RadarWorkspacePro
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="radar-uf" className="text-xs font-semibold text-[var(--text-main)]">
-            Estado (UF)
+            Estado / DF
           </label>
-          <input
+          <select
             id="radar-uf"
-            type="text"
-            maxLength={2}
             value={uf}
-            onChange={(e) => setUf(e.target.value.toUpperCase())}
-            placeholder="Ex: MT, SP (vazio = Brasil)"
-            className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm uppercase text-[var(--text-main)] outline-none focus:border-[var(--border-focus)]"
-          />
+            onChange={(e) => setUf(e.target.value)}
+            className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-main)] outline-none focus:border-[var(--border-focus)]"
+          >
+            <option value="">Todo o Brasil</option>
+            {ESTADOS_BRASIL.map((estado) => (
+              <option key={estado.uf} value={estado.uf}>
+                {estado.uf} — {estado.nome}
+              </option>
+            ))}
+          </select>
         </div>
 
         <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface-alt)] p-3 text-xs font-semibold text-[var(--text-main)]">
@@ -131,26 +149,20 @@ export function RadarWorkspace({ initialEditais, dataSource }: RadarWorkspacePro
           <Laptop className="h-4 w-4 text-[var(--color-teal-dark)]" />
           <span>Apenas entregas 100% remotas</span>
         </label>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--border-default)] px-3 py-2 text-xs font-semibold text-[var(--text-muted)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Limpar filtros
+          </button>
+        )}
       </aside>
 
       <section className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-3.5 shadow-[var(--shadow-sm)]">
-          <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
-            <ShieldCheck className="h-4 w-4 text-[var(--color-teal)]" />
-            <span>
-              <strong className="text-[var(--text-main)]">{filteredEditais.length}</strong>{" "}
-              oportunidades compatíveis encontradas
-            </span>
-          </div>
-          <div className="font-mono text-sm font-bold text-[var(--color-primary)]">
-            Volume mapeado:{" "}
-            {new Intl.NumberFormat("pt-BR", {
-              style: "currency",
-              currency: "BRL",
-              maximumFractionDigits: 0,
-            }).format(totalVolume)}
-          </div>
-        </div>
 
         {filteredEditais.length === 0 ? (
           <div className="rounded-xl border border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] p-10 text-center text-sm text-[var(--text-muted)]">
@@ -181,6 +193,7 @@ export function RadarWorkspace({ initialEditais, dataSource }: RadarWorkspacePro
       {consorcioEdital && (
         <ConsorcioModal edital={consorcioEdital} onClose={() => setConsorcioEdital(null)} />
       )}
+      </div>
     </div>
   );
 }

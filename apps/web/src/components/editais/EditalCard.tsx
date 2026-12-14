@@ -14,6 +14,12 @@ const ESFERA_VARIANT: Record<Esfera, "federal" | "estadual" | "municipal"> = {
   MUNICIPAL: "municipal",
 };
 
+const ESFERA_BORDER: Record<Esfera, string> = {
+  FEDERAL: "border-l-4 border-l-[#1e3a8a]",
+  ESTADUAL: "border-l-4 border-l-[#00a896]",
+  MUNICIPAL: "border-l-4 border-l-[#f59e0b]",
+};
+
 function formatCurrency(value: number | null): string {
   if (value === null) return "Sob consulta";
   return new Intl.NumberFormat("pt-BR", {
@@ -37,7 +43,9 @@ export function EditalCard({
   onOpenCredito,
 }: EditalCardProps) {
   return (
-    <article className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)]">
+    <article
+      className={`flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-default)] ${ESFERA_BORDER[edital.esfera]} bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]`}
+    >
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">

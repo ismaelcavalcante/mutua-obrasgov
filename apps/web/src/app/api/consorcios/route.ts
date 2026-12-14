@@ -5,6 +5,10 @@ import {
   matchParceirosParaEdital,
 } from "@/lib/consorcio/matcher";
 import { findEditalById } from "@/lib/editais/repository";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function GET(request: NextRequest) {
   const editalId = request.nextUrl.searchParams.get("editalId");
@@ -48,9 +52,38 @@ export async function POST(request: NextRequest) {
     parsed.data.parceirosIds.includes(p.id)
   );
 
+  let consorcioId = `cons-${Date.now()}`;
+  let persisted = false;
+
+  const supabase = await createSupabaseServerClient();
+  if (supabase && UUID_REGEX.test(edital.id)) {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (user) {
+      const { data: inserted, error } = await supabase
+        .from("consorcios")
+        .insert({
+          edital_id: edital.id,
+          criador_id: user.id,
+          titulo: parsed.data.titulo,
+          status: "ABERTO",
+        })
+        .select("id")
+        .single();
+
+      if (!error && inserted?.id) {
+        consorcioId = String(inserted.id);
+        persisted = true;
+      }
+    }
+  }
+
   return NextResponse.json(
     {
-      id: `cons-${Date.now()}`,
+      id: consorcioId,
+      persisted,
       status: "ABERTO",
       editalId: edital.id,
       titulo: parsed.data.titulo,

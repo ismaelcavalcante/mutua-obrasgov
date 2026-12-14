@@ -1,0 +1,44 @@
+name: Ingestão Automática PNCP
+
+on:
+  schedule:
+    # Executa todos os dias às 08:00 UTC (04:00 BRT/AMT)
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+    inputs:
+      uf:
+        description: "UF para coleta (ou ALL para Brasil)"
+        required: true
+        default: "MT"
+      days:
+        description: "Janela em dias"
+        required: true
+        default: "7"
+
+jobs:
+  ingest-pncp:
+    name: Coletar Editais de Engenharia do PNCP
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/worker-ingestao
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências do worker
+        run: python -m pip install --upgrade pip && pip install .
+
+      - name: Executar ingestão PNCP -> Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PNCP_API_BASE_URL: https://pncp.gov.br/api/consulta/v1
+        run: |
+          UF_VAL="${{ github.event.inputs.uf || 'MT' }}"
+          DAYS_VAL="${{ github.event.inputs.days || '7' }}"
+          python -m app.ingest --uf "$UF_VAL" --days "$DAYS_VAL" --modalidade 8
+          python -m app.ingest --uf "$UF_VAL" --days "$DAYS_VAL" --modalidade 6

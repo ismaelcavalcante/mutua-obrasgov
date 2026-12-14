@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Award, CheckCircle2, Loader2, Plus, User } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Award, CheckCircle2, FileUp, Loader2, Plus, User } from "lucide-react";
+import type { ParsedArtResult } from "@/lib/ai/art-parser";
+import { CONFEA_ESPECIALIDADES, ESTADOS_BRASIL } from "@/lib/confea/catalog";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export interface AssociadoProfile {
@@ -38,6 +40,34 @@ export function PerfilWorkspace({
   const [crea, setCrea] = useState(initialProfile?.crea_numero ?? "");
   const [uf, setUf] = useState(initialProfile?.uf ?? "MT");
   const [municipio, setMunicipio] = useState(initialProfile?.municipio ?? "");
+  const [municipiosUf, setMunicipiosUf] = useState<string[]>([]);
+  const [loadingMunicipios, setLoadingMunicipios] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    async function loadMunicipios() {
+      if (!uf || uf.length !== 2) return;
+      setLoadingMunicipios(true);
+      try {
+        const res = await fetch(
+          `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${encodeURIComponent(uf)}/municipios?orderBy=nome`
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as Array<{ nome: string }>;
+        if (active) {
+          setMunicipiosUf(data.map((m) => m.nome));
+        }
+      } catch {
+        if (active) setMunicipiosUf([]);
+      } finally {
+        if (active) setLoadingMunicipios(false);
+      }
+    }
+    loadMunicipios();
+    return () => {
+      active = false;
+    };
+  }, [uf]);
   const [especialidade, setEspecialidade] = useState(
     initialProfile?.especialidade_principal ?? "CIVIL"
   );
@@ -54,6 +84,8 @@ export function PerfilWorkspace({
   const [artDesc, setArtDesc] = useState("");
   const [artValor, setArtValor] = useState("");
   const [savingArt, setSavingArt] = useState(false);
+  const [parsingPdf, setParsingPdf] = useState(false);
+  const [pdfNotice, setPdfNotice] = useState<string | null>(null);
   const [artErr, setArtErr] = useState<string | null>(null);
 
   async function handleSaveProfile(e: React.FormEvent) {
@@ -109,6 +141,7 @@ export function PerfilWorkspace({
       setNumeroArt("");
       setArtDesc("");
       setArtValor("");
+      setPdfNotice(null);
     } catch (err) {
       setArtErr(
         err instanceof Error
@@ -117,6 +150,46 @@ export function PerfilWorkspace({
       );
     } finally {
       setSavingArt(false);
+    }
+  }
+
+  async function handlePdfUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setParsingPdf(true);
+    setArtErr(null);
+    setPdfNotice(null);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/perfil/parse-art", {
+        method: "POST",
+        body: formData,
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Falha ao ler PDF da ART/CAT");
+
+      const parsed = json.data as ParsedArtResult;
+      setNumeroArt(parsed.numeroArt);
+      setArtEsp(parsed.especialidade);
+      setArtDesc(parsed.descricaoAtividade);
+      if (parsed.valorContrato !== null) {
+        setArtValor(String(parsed.valorContrato));
+      }
+      if (!crea && parsed.creaDetectado) {
+        setCrea(parsed.creaDetectado.toUpperCase());
+      }
+      setPdfNotice(
+        `Dados extraídos (${json.source === "gemini" ? "Gemini IA" : "leitura rápida"}). Revise e clique em "Adicionar ART".`
+      );
+    } catch (err) {
+      setArtErr(err instanceof Error ? err.message : "Erro ao processar PDF");
+    } finally {
+      setParsingPdf(false);
+      e.target.value = "";
     }
   }
 
@@ -157,32 +230,50 @@ export function PerfilWorkspace({
               onChange={(e) => setEspecialidade(e.target.value)}
               className="rounded-lg border border-[var(--border-default)] px-3 py-2 text-sm outline-none focus:border-[var(--border-focus)]"
             >
-              <option value="CIVIL">Engenharia Civil</option>
-              <option value="ELETRICA">Engenharia Elétrica</option>
-              <option value="SST">Segurança do Trabalho (SST)</option>
-              <option value="AMBIENTAL">Engenharia Ambiental</option>
-              <option value="MECANICA">Engenharia Mecânica</option>
-              <option value="AGRONOMIA">Agronomia</option>
+              {CONFEA_ESPECIALIDADES.map((esp) => (
+                <option key={esp.code} value={esp.code}>
+                  {esp.label}
+                </option>
+              ))}
             </select>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <input
+            <select
               required
-              maxLength={2}
-              type="text"
-              placeholder="UF (ex: MT)"
               value={uf}
-              onChange={(e) => setUf(e.target.value.toUpperCase())}
-              className="rounded-lg border border-[var(--border-default)] px-3 py-2 font-mono text-sm uppercase outline-none focus:border-[var(--border-focus)]"
-            />
-            <input
-              type="text"
-              placeholder="Município"
-              value={municipio}
-              onChange={(e) => setMunicipio(e.target.value)}
+              onChange={(e) => {
+                setUf(e.target.value);
+                setMunicipio("");
+              }}
+              aria-label="Estado ou Distrito Federal"
               className="rounded-lg border border-[var(--border-default)] px-3 py-2 text-sm outline-none focus:border-[var(--border-focus)]"
-            />
+            >
+              {ESTADOS_BRASIL.map((estado) => (
+                <option key={estado.uf} value={estado.uf}>
+                  {estado.uf} — {estado.nome}
+                </option>
+              ))}
+            </select>
+            <div>
+              <input
+                type="text"
+                list="municipios-uf-list"
+                placeholder={
+                  loadingMunicipios
+                    ? `Carregando municípios de ${uf}...`
+                    : `Município (${uf}) — digite ou selecione`
+                }
+                value={municipio}
+                onChange={(e) => setMunicipio(e.target.value)}
+                className="w-full rounded-lg border border-[var(--border-default)] px-3 py-2 text-sm outline-none focus:border-[var(--border-focus)]"
+              />
+              <datalist id="municipios-uf-list">
+                {municipiosUf.map((nomeMun) => (
+                  <option key={nomeMun} value={nomeMun} />
+                ))}
+              </datalist>
+            </div>
           </div>
 
           <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[var(--text-main)]">
@@ -227,6 +318,36 @@ export function PerfilWorkspace({
           </div>
         </div>
 
+        <div className="mb-4 rounded-xl border border-dashed border-[var(--color-teal)]/50 bg-[var(--color-teal-light)] p-3.5">
+          <label className="flex cursor-pointer items-center justify-between gap-3 text-xs font-semibold text-[var(--color-teal-dark)]">
+            <span className="inline-flex items-center gap-2">
+              {parsingPdf ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <FileUp className="h-4 w-4" />
+              )}
+              {parsingPdf
+                ? "Lendo PDF da ART/CAT..."
+                : "Importar PDF de ART ou CAT do CREA (preenchimento automático)"}
+            </span>
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              disabled={parsingPdf}
+              onChange={handlePdfUpload}
+              className="hidden"
+            />
+            <span className="rounded-md bg-white px-2.5 py-1 text-[11px] font-bold text-[var(--color-primary)] shadow-2xs">
+              Selecionar PDF
+            </span>
+          </label>
+          {pdfNotice && (
+            <p className="mt-2 text-[11px] font-medium text-[var(--color-teal-dark)]">
+              {pdfNotice}
+            </p>
+          )}
+        </div>
+
         <form onSubmit={handleAddArt} className="mb-5 space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <input
@@ -242,10 +363,11 @@ export function PerfilWorkspace({
               onChange={(e) => setArtEsp(e.target.value)}
               className="rounded-lg border border-[var(--border-default)] px-3 py-2 text-sm outline-none focus:border-[var(--border-focus)]"
             >
-              <option value="CIVIL">Civil</option>
-              <option value="ELETRICA">Elétrica</option>
-              <option value="SST">SST</option>
-              <option value="AMBIENTAL">Ambiental</option>
+              {CONFEA_ESPECIALIDADES.map((esp) => (
+                <option key={esp.code} value={esp.code}>
+                  {esp.label}
+                </option>
+              ))}
             </select>
           </div>
 

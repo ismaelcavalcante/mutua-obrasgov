@@ -6,6 +6,7 @@ from app.connectors.pncp_client import (
     build_pncp_search_params,
     normalize_pncp_item,
 )
+from app.connectors.querido_diario_client import normalize_gazette_item
 from app.notifications.whatsapp_dispatcher import dispatch_whatsapp_alert
 from app.parsers.lei_14133_classifier import classify_edital_object
 
@@ -90,6 +91,22 @@ class ClassifierAndPncpTests(unittest.TestCase):
         self.assertFalse(res.sent)
         self.assertIn("Rondonópolis/MT", res.message)
         self.assertIn("100% Remoto", res.message)
+
+    def test_normalizes_querido_diario_engineering_gazette(self) -> None:
+        raw = {
+            "territory_id": "5103403",
+            "territory_name": "Cuiabá",
+            "state_code": "MT",
+            "date": "2026-12-10",
+            "url": "https://queridodiario.ok.org.br/gazette/123",
+            "excerpts": ["Extrato de dispensa para elaboração de projeto básico de drenagem urbana."],
+        }
+        normalized = normalize_gazette_item(raw)
+        self.assertIsNotNone(normalized)
+        assert normalized is not None
+        self.assertEqual(normalized.esfera, "MUNICIPAL")
+        self.assertEqual(normalized.modalidade, "DIARIO_OFICIAL")
+        self.assertTrue(normalized.pncp_id.startswith("QD-MT-5103403-2026-12-10-"))
 
 
 if __name__ == "__main__":

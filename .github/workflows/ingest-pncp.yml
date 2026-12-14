@@ -40,5 +40,6 @@ jobs:
         run: |
           UF_VAL="${{ github.event.inputs.uf || 'MT' }}"
           DAYS_VAL="${{ github.event.inputs.days || '7' }}"
-          python -m app.ingest --uf "$UF_VAL" --days "$DAYS_VAL" --modalidade 8
-          python -m app.ingest --uf "$UF_VAL" --days "$DAYS_VAL" --modalidade 6
+          python -m app.ingest --uf "$UF_VAL" --days "$DAYS_VAL" --modalidade 8 --source all
+          python -m app.ingest --uf "$UF_VAL" --days "$DAYS_VAL" --modalidade 6 --source pncp
+          python -m app.ingest --uf "$UF_VAL" --days "$DAYS_VAL" --modalidade 4 --source pncp

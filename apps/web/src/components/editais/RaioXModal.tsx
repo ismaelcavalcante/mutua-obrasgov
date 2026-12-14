@@ -7,6 +7,7 @@ import {
   Download,
   FileText,
   Loader2,
+  Printer,
   ShieldAlert,
   Sparkles,
   X,
@@ -98,6 +99,43 @@ export function RaioXModal({ edital, onClose }: RaioXModalProps) {
     URL.revokeObjectURL(url);
   }
 
+  function handlePrintPdf() {
+    if (!minutaMarkdown) return;
+    const printWindow = window.open("", "_blank", "width=840,height=900");
+    if (!printWindow) return;
+
+    const escaped = minutaMarkdown
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    printWindow.document.open();
+    printWindow.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Minuta de Proposta — ${edital.id}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; color: #0f172a; line-height: 1.6; }
+    header { border-bottom: 2px solid #004b87; padding-bottom: 12px; margin-bottom: 24px; }
+    header h1 { margin: 0; font-size: 16px; color: #004b87; }
+    header p { margin: 4px 0 0; font-size: 11px; color: #64748b; }
+    pre { white-space: pre-wrap; font-family: inherit; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mútua ObrasGov — Minuta de Proposta Técnica e Comercial</h1>
+    <p>Documento de apoio à decisão • Processo PNCP: ${edital.pncpId.replace(/</g, "&lt;")}</p>
+  </header>
+  <pre>${escaped}</pre>
+</body>
+</html>`);
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+  }
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
@@ -133,9 +171,13 @@ export function RaioXModal({ edital, onClose }: RaioXModalProps) {
 
         <div className="flex-1 space-y-6 overflow-y-auto p-6">
           {loading && (
-            <div className="flex items-center justify-center gap-3 py-12 text-sm font-medium text-[var(--text-muted)]">
-              <Loader2 className="h-5 w-5 animate-spin text-[var(--color-primary)]" />
-              Processando Raio-X estruturado...
+            <div className="space-y-4 py-2" aria-busy="true">
+              <div className="h-24 animate-pulse rounded-xl bg-[var(--bg-surface-alt)]" />
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="h-28 animate-pulse rounded-xl bg-[var(--bg-surface-alt)]" />
+                <div className="h-28 animate-pulse rounded-xl bg-[var(--bg-surface-alt)]" />
+              </div>
+              <div className="h-16 animate-pulse rounded-xl bg-[var(--bg-surface-alt)]" />
             </div>
           )}
 
@@ -261,14 +303,24 @@ export function RaioXModal({ edital, onClose }: RaioXModalProps) {
                       Gerar Minuta Pronta
                     </button>
                     {minutaMarkdown && (
-                      <button
-                        type="button"
-                        onClick={handleDownloadMinuta}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-teal)] bg-[var(--color-teal-light)] px-4 py-2 text-xs font-bold text-[var(--color-teal-dark)]"
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        Baixar Minuta (.md)
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={handleDownloadMinuta}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-teal)] bg-[var(--color-teal-light)] px-4 py-2 text-xs font-bold text-[var(--color-teal-dark)]"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          Baixar (.md)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handlePrintPdf}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-primary)] bg-[var(--color-primary-light)] px-4 py-2 text-xs font-bold text-[var(--color-primary)]"
+                        >
+                          <Printer className="h-3.5 w-3.5" />
+                          Imprimir / Salvar PDF
+                        </button>
+                      </>
                     )}
                   </div>
                 </form>

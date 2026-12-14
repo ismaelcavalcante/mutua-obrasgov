@@ -70,7 +70,14 @@ export async function queryEditais(filter: EditalFilter): Promise<EditaisQueryRe
   if (filter.uf) query = query.eq("uf", filter.uf);
   if (filter.apenasRemoto) query = query.eq("remoto_elegivel", true);
   if (filter.apenasElegivelCredito) query = query.eq("elegivel_credito_mutua", true);
-  if (filter.busca) query = query.ilike("objeto", `%${filter.busca}%`);
+  if (filter.busca) {
+    const safeTerm = filter.busca.replace(/[,()]/g, " ").trim();
+    if (safeTerm) {
+      query = query.or(
+        `objeto.ilike.%${safeTerm}%,orgao_nome.ilike.%${safeTerm}%,municipio.ilike.%${safeTerm}%`
+      );
+    }
+  }
 
   const from = (filter.pagina - 1) * filter.limite;
   const to = from + filter.limite - 1;

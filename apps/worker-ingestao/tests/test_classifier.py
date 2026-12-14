@@ -1,9 +1,11 @@
 import unittest
+from unittest.mock import MagicMock, patch
 
 from app.connectors.pncp_client import (
     NormalizedEdital,
     PncpQueryParams,
     build_pncp_search_params,
+    fetch_pncp_contratacoes,
     normalize_pncp_item,
 )
 from app.connectors.querido_diario_client import normalize_gazette_item
@@ -107,6 +109,42 @@ class ClassifierAndPncpTests(unittest.TestCase):
         self.assertEqual(normalized.esfera, "MUNICIPAL")
         self.assertEqual(normalized.modalidade, "DIARIO_OFICIAL")
         self.assertTrue(normalized.pncp_id.startswith("QD-MT-5103403-2026-12-10-"))
+
+    @patch("app.connectors.pncp_client.httpx.Client")
+    def test_fetch_pncp_paginates_across_total_pages(self, mock_client_cls: MagicMock) -> None:
+        page1 = MagicMock()
+        page1.json.return_value = {
+            "totalPaginas": 2,
+            "data": [
+                {
+                    "numeroControlePNCP": "03507415000144-1-000001/2026",
+                    "objetoCompra": "Projeto executivo de drenagem urbana",
+                    "orgaoEntidade": {"esferaId": "M", "razaoSocial": "Prefeitura A"},
+                    "unidadeOrgao": {"ufSigla": "MT"},
+                }
+            ],
+        }
+        page2 = MagicMock()
+        page2.json.return_value = {
+            "totalPaginas": 2,
+            "data": [
+                {
+                    "numeroControlePNCP": "03507415000144-1-000002/2026",
+                    "objetoCompra": "Laudo de SPDA e subestação elétrica",
+                    "orgaoEntidade": {"esferaId": "E", "razaoSocial": "Estado B"},
+                    "unidadeOrgao": {"ufSigla": "MT"},
+                }
+            ],
+        }
+
+        client_instance = mock_client_cls.return_value.__enter__.return_value
+        client_instance.get.side_effect = [page1, page2]
+
+        items = fetch_pncp_contratacoes(
+            PncpQueryParams(data_inicial="20261201", data_final="20261214")
+        )
+        self.assertEqual(len(items), 2)
+        self.assertEqual(client_instance.get.call_count, 2)
 
 
 if __name__ == "__main__":

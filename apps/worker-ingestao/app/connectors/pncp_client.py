@@ -165,21 +165,40 @@ def fetch_pncp_contratacoes(
     params: PncpQueryParams,
     base_url: str = PNCP_DEFAULT_BASE_URL,
     timeout_seconds: float = 20.0,
+    max_pages: int = 10,
 ) -> list[NormalizedEdital]:
-    """Consulta a API oficial do PNCP e retorna apenas editais de engenharia normalizados."""
-    query = build_pncp_search_params(params)
+    """Consulta a API oficial do PNCP paginando até `totalPaginas` (limite `max_pages`)."""
     endpoint = f"{base_url.rstrip('/')}/contratacoes/publicacao"
     headers = {"Accept": "application/json", "User-Agent": "MutuaObrasGov/0.1"}
 
-    with httpx.Client(timeout=timeout_seconds, headers=headers) as client:
-        response = client.get(endpoint, params=query)
-        response.raise_for_status()
-        payload = response.json()
-
-    raw_items = payload.get("data") or []
     results: list[NormalizedEdital] = []
-    for raw in raw_items:
-        normalized = normalize_pncp_item(raw)
-        if normalized is not None:
-            results.append(normalized)
+    seen_ids: set[str] = set()
+    current_page = max(1, params.pagina)
+
+    with httpx.Client(timeout=timeout_seconds, headers=headers) as client:
+        while current_page < params.pagina + max(1, max_pages):
+            page_params = PncpQueryParams(
+                data_inicial=params.data_inicial,
+                data_final=params.data_final,
+                codigo_modalidade=params.codigo_modalidade,
+                uf=params.uf,
+                pagina=current_page,
+                tamanho_pagina=params.tamanho_pagina,
+            )
+            response = client.get(endpoint, params=build_pncp_search_params(page_params))
+            response.raise_for_status()
+            payload = response.json()
+
+            raw_items = payload.get("data") or []
+            for raw in raw_items:
+                normalized = normalize_pncp_item(raw)
+                if normalized is not None and normalized.pncp_id not in seen_ids:
+                    seen_ids.add(normalized.pncp_id)
+                    results.append(normalized)
+
+            total_paginas = int(payload.get("totalPaginas") or 1)
+            if current_page >= total_paginas or not raw_items:
+                break
+            current_page += 1
+
     return results
